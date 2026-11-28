@@ -26,7 +26,12 @@ public sealed class InquiryService(
         var mode = configuration["Notifications:Mode"];
         if (mode == "Simulation" && environment.IsDevelopment())
         {
-            foreach (var channel in new[] { "email", "whatsapp", "sms" })
+            foreach (var channel in new[]
+                     {
+                         "email"
+                         // "whatsapp", // Disabled for now
+                         // "sms" // Disabled for now
+                     })
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 logger.LogInformation(
@@ -36,17 +41,16 @@ public sealed class InquiryService(
             }
             return results;
         }
-        var http = clients.CreateClient("notifications");
-        foreach (var channel in new[] { "email", "whatsapp", "sms" })
+        foreach (var channel in new[]
+                 {
+                     "email"
+                     // "whatsapp", // Disabled for now
+                     // "sms" // Disabled for now
+                 })
         {
             try
             {
-                var error = channel switch
-                {
-                    "email" => await SendEmailAsync(inquiry, inquiryId, cancellationToken),
-                    "whatsapp" => await SendWhatsAppAsync(http, inquiry, cancellationToken),
-                    _ => await SendSmsAsync(http, inquiry, cancellationToken)
-                };
+                var error = await SendEmailAsync(inquiry, inquiryId, cancellationToken);
                 results.Add((channel, error is null, false, error));
                 if (error is not null)
                 {
@@ -76,6 +80,7 @@ public sealed class InquiryService(
         var sender = configuration["Smtp:FromEmail"];
         var senderName = configuration["Smtp:FromName"];
         var admin = configuration["Smtp:AdminEmail"];
+        var enableSslValue = configuration["Smtp:EnableSsl"];
 
         if (string.IsNullOrWhiteSpace(smtpHost)
             || !int.TryParse(smtpPortValue, out var smtpPort)
@@ -110,7 +115,18 @@ public sealed class InquiryService(
             message.Body = new TextPart("plain") { Text = body };
 
             using var smtp = new MailKit.Net.Smtp.SmtpClient();
-            await smtp.ConnectAsync(smtpHost, smtpPort, SecureSocketOptions.StartTls, token);
+            smtp.Timeout = 15000;
+            var enableSsl = bool.TryParse(enableSslValue, out var parsedEnableSsl)
+                ? parsedEnableSsl
+                : smtpPort == 465;
+            var socketOptions = smtpPort switch
+            {
+                465 => SecureSocketOptions.SslOnConnect,
+                587 => SecureSocketOptions.StartTls,
+                _ => enableSsl ? SecureSocketOptions.SslOnConnect : SecureSocketOptions.Auto
+            };
+
+            await smtp.ConnectAsync(smtpHost, smtpPort, socketOptions, token);
             await smtp.AuthenticateAsync(smtpUsername, smtpPassword, token);
             await smtp.SendAsync(message, token);
             await smtp.DisconnectAsync(true, token);
@@ -121,9 +137,12 @@ public sealed class InquiryService(
             when (ex is MailKit.Net.Smtp.SmtpCommandException
                 or MailKit.Net.Smtp.SmtpProtocolException
                 or System.Net.Sockets.SocketException
-                or IOException)
+                or IOException
+                or TimeoutException
+                or TaskCanceledException)
         {
-            return "SMTP rejected the request or failed to connect.";
+            logger.LogError(ex, "Inquiry {InquiryId}, email SMTP failure: {Failure}", id, ex.ToString());
+            return "SMTP rejected the request, timed out, or failed to connect.";
         }
     }
 
