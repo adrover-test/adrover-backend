@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -60,7 +61,35 @@ try
             throw new Exception("Admin seed must require a phone for a new account");
         }
         catch (InvalidOperationException ex) when (ex.Message.Contains("ADROVER_SEED_ADMIN_PHONE")) { }
-        await AdminSeeder.SeedAsync(db, passwords, "ExamplePassword1!", "919000000099");
+        var seedDirectory = Path.Combine(Path.GetTempPath(), $"adrover-seed-test-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(seedDirectory);
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(seedDirectory, "appsettings.local.json"),
+                JsonSerializer.Serialize(new { AdminSeed = new { Password = "ExamplePassword1!", Phone = "919000000099" } }));
+            var startInfo = new ProcessStartInfo("dotnet")
+            {
+                WorkingDirectory = seedDirectory,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            };
+            startInfo.ArgumentList.Add(typeof(AdminSeeder).Assembly.Location);
+            startInfo.ArgumentList.Add("--seed-admin");
+            startInfo.Environment["ConnectionStrings__DefaultConnection"] = db.Database.GetConnectionString();
+            startInfo.Environment.Remove("ADROVER_SEED_ADMIN_PASSWORD");
+            startInfo.Environment.Remove("ADROVER_SEED_ADMIN_PHONE");
+            startInfo.Environment.Remove("AdminSeed__Password");
+            startInfo.Environment.Remove("AdminSeed__Phone");
+            using var seedProcess = Process.Start(startInfo) ?? throw new Exception("Could not start admin seed");
+            var output = seedProcess.StandardOutput.ReadToEndAsync();
+            var errors = seedProcess.StandardError.ReadToEndAsync();
+            await seedProcess.WaitForExitAsync();
+            Check(seedProcess.ExitCode == 0, $"Admin seed command failed: {await output} {await errors}");
+        }
+        finally
+        {
+            Directory.Delete(seedDirectory, recursive: true);
+        }
         var seededAdmin = await db.Users.SingleAsync(u => u.Email == "Admin@adrover.in");
         Check(seededAdmin.Role == UserRole.SuperAdmin && seededAdmin.FullName == "Admin"
             && seededAdmin.PasswordHash != "ExamplePassword1!"
@@ -84,6 +113,8 @@ try
             && !passwords.VerifyPassword("ExamplePassword1!", updatedAdmin.PasswordHash)
             && (await db.RefreshTokens.SingleAsync()).RevokedAt != null,
             "Admin seed must update the existing account, preserve phone and revoke refresh tokens");
+        await AdminSeeder.SeedAsync(db, passwords, "NewExamplePassword1!", "919000000098");
+        Check(updatedAdmin.Phone == "919000000098", "Admin seed must update the supplied phone");
         // Exercise the additive migration against a pre-upgrade schema, twice.
         await db.Database.ExecuteSqlRawAsync("ALTER TABLE [Advertisements] DROP COLUMN [RegistrationProgress]");
         var migration = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "registration-drafts.sql"));

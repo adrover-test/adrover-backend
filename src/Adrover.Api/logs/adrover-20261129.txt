@@ -5,3 +5,490 @@
 2026-11-29 13:38:02.673 +05:30 [INF] Application started. Press Ctrl+C to shut down.
 2026-11-29 13:38:02.708 +05:30 [INF] Hosting environment: Development
 2026-11-29 13:38:02.717 +05:30 [INF] Content root path: C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api
+2026-11-29 14:03:02.811 +05:30 [INF] Starting Adrover.Api
+2026-11-29 14:03:03.145 +05:30 [INF] User profile is available. Using 'C:\Users\ADMIN\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-29 14:03:07.167 +05:30 [INF] Now listening on: https://localhost:7100
+2026-11-29 14:03:07.172 +05:30 [INF] Now listening on: http://localhost:5026
+2026-11-29 14:03:07.433 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-29 14:03:07.438 +05:30 [INF] Hosting environment: Development
+2026-11-29 14:03:07.447 +05:30 [INF] Content root path: C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api
+2026-11-29 14:05:55.353 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/admin-login - null null
+2026-11-29 14:05:55.433 +05:30 [INF] CORS policy execution successful.
+2026-11-29 14:05:55.448 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/admin-login - 204 null null 104.715ms
+2026-11-29 14:05:55.464 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7100/api/v1/auth/admin-login - application/json 54
+2026-11-29 14:05:55.480 +05:30 [INF] CORS policy execution successful.
+2026-11-29 14:05:55.669 +05:30 [INF] CORS policy execution successful.
+2026-11-29 14:05:55.841 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AuthController.AdminLogin (Adrover.Api)'
+2026-11-29 14:05:55.923 +05:30 [INF] Route matched with {action = "AdminLogin", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Adrover.Application.DTOs.ApiResponse`1[Adrover.Application.DTOs.Auth.AuthResponse]]] AdminLogin(Adrover.Application.DTOs.Auth.LoginRequest) on controller Adrover.Api.Controllers.AuthController (Adrover.Api).
+2026-11-29 14:05:58.564 +05:30 [WRN] The property 'Payment.Metadata' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2026-11-29 14:05:58.937 +05:30 [WRN] No store type was specified for the decimal property 'Minutes' on entity type 'AdDailyDelivery'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:05:58.940 +05:30 [WRN] No store type was specified for the decimal property 'ApprovalAmount' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:05:58.943 +05:30 [WRN] No store type was specified for the decimal property 'PaidAmount' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:05:58.955 +05:30 [WRN] No store type was specified for the decimal property 'VideoDurationSeconds' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:05:58.958 +05:30 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'Payment'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:05:58.961 +05:30 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:05:58.964 +05:30 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:05:58.966 +05:30 [WRN] No store type was specified for the decimal property 'BalanceAfter' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:05:58.969 +05:30 [WRN] No store type was specified for the decimal property 'BalanceBefore' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 14:06:03.888 +05:30 [INF] Executed DbCommand (483ms) [Parameters=[@email='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[CreatedAt], [s].[Email], [s].[FullName], [s].[IsActive], [s].[IsEmailVerified], [s].[IsPhoneVerified], [s].[LastLoginAt], [s].[PasswordHash], [s].[Phone], [s].[ProfileImageUrl], [s].[Role], [s].[UpdatedAt], [s].[Id0], [s].[Balance], [s].[CreatedAt0], [s].[Currency], [s].[LastUpdated], [s].[UserId], [r].[Id], [r].[CreatedAt], [r].[ExpiresAt], [r].[RevokedAt], [r].[Token], [r].[UserId]
+FROM (
+    SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FullName], [u].[IsActive], [u].[IsEmailVerified], [u].[IsPhoneVerified], [u].[LastLoginAt], [u].[PasswordHash], [u].[Phone], [u].[ProfileImageUrl], [u].[Role], [u].[UpdatedAt], [w].[Id] AS [Id0], [w].[Balance], [w].[CreatedAt] AS [CreatedAt0], [w].[Currency], [w].[LastUpdated], [w].[UserId]
+    FROM [Users] AS [u]
+    LEFT JOIN [Wallets] AS [w] ON [u].[Id] = [w].[UserId]
+    WHERE [u].[Email] = @email
+) AS [s]
+LEFT JOIN [RefreshTokens] AS [r] ON [s].[Id] = [r].[UserId]
+ORDER BY [s].[Id], [s].[Id0]
+2026-11-29 14:17:06.736 +05:30 [INF] Executed action Adrover.Api.Controllers.AuthController.AdminLogin (Adrover.Api) in 675113.5198ms
+2026-11-29 14:17:07.041 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AuthController.AdminLogin (Adrover.Api)'
+2026-11-29 14:17:08.231 +05:30 [ERR] An unhandled exception occurred
+Adrover.Domain.Exceptions.AuthenticationException: Invalid email or password
+   at Adrover.Api.Controllers.AuthController.LoginCoreAsync(LoginRequest request, Nullable`1 requiredRole) in C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api\Controllers\AuthController.cs:line 135
+   at lambda_method13(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Adrover.Api.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api\Middleware\ExceptionHandlingMiddleware.cs:line 26
+2026-11-29 14:17:10.642 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7100/api/v1/auth/admin-login - 401 null application/json; charset=utf-8 679969.6355ms
+2026-11-29 14:42:39.914 +05:30 [INF] Starting Adrover.Api
+2026-11-29 14:42:40.247 +05:30 [INF] User profile is available. Using 'C:\Users\ADMIN\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-29 14:42:42.601 +05:30 [INF] Now listening on: https://localhost:7100
+2026-11-29 14:42:42.612 +05:30 [INF] Now listening on: http://localhost:5026
+2026-11-29 14:42:42.799 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-29 14:42:42.803 +05:30 [INF] Hosting environment: Development
+2026-11-29 14:42:42.805 +05:30 [INF] Content root path: C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api
+2026-11-29 14:55:54.626 +05:30 [INF] Starting Adrover.Api
+2026-11-29 14:55:54.947 +05:30 [INF] User profile is available. Using 'C:\Users\ADMIN\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-29 14:55:56.087 +05:30 [INF] Now listening on: https://localhost:7100
+2026-11-29 14:55:56.091 +05:30 [INF] Now listening on: http://localhost:5026
+2026-11-29 14:55:56.278 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-29 14:55:56.282 +05:30 [INF] Hosting environment: Development
+2026-11-29 14:55:56.285 +05:30 [INF] Content root path: C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api
+2026-11-29 14:57:41.851 +05:30 [INF] Starting Adrover.Api
+2026-11-29 14:57:42.056 +05:30 [INF] User profile is available. Using 'C:\Users\ADMIN\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-29 14:57:43.033 +05:30 [INF] Now listening on: https://localhost:7100
+2026-11-29 14:57:43.044 +05:30 [INF] Now listening on: http://localhost:5026
+2026-11-29 14:57:43.280 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-29 14:57:43.283 +05:30 [INF] Hosting environment: Development
+2026-11-29 14:57:43.285 +05:30 [INF] Content root path: C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api
+2026-11-29 15:02:11.762 +05:30 [INF] Starting Adrover.Api
+2026-11-29 15:02:12.217 +05:30 [INF] User profile is available. Using 'C:\Users\ADMIN\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-29 15:02:13.563 +05:30 [INF] Now listening on: https://localhost:7100
+2026-11-29 15:02:13.579 +05:30 [INF] Now listening on: http://localhost:5026
+2026-11-29 15:02:13.854 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-29 15:02:13.860 +05:30 [INF] Hosting environment: Development
+2026-11-29 15:02:13.862 +05:30 [INF] Content root path: C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api
+2026-11-29 15:02:29.175 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/admin-login - null null
+2026-11-29 15:02:29.231 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:02:29.247 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/admin-login - 204 null null 77.5826ms
+2026-11-29 15:02:29.345 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7100/api/v1/auth/admin-login - application/json 54
+2026-11-29 15:02:29.355 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:02:29.562 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:02:29.766 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AuthController.AdminLogin (Adrover.Api)'
+2026-11-29 15:02:29.863 +05:30 [INF] Route matched with {action = "AdminLogin", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Adrover.Application.DTOs.ApiResponse`1[Adrover.Application.DTOs.Auth.AuthResponse]]] AdminLogin(Adrover.Application.DTOs.Auth.LoginRequest) on controller Adrover.Api.Controllers.AuthController (Adrover.Api).
+2026-11-29 15:02:33.092 +05:30 [WRN] The property 'Payment.Metadata' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2026-11-29 15:02:33.216 +05:30 [WRN] No store type was specified for the decimal property 'Minutes' on entity type 'AdDailyDelivery'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:33.220 +05:30 [WRN] No store type was specified for the decimal property 'ApprovalAmount' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:33.222 +05:30 [WRN] No store type was specified for the decimal property 'PaidAmount' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:33.227 +05:30 [WRN] No store type was specified for the decimal property 'VideoDurationSeconds' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:33.229 +05:30 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'Payment'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:33.232 +05:30 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:33.234 +05:30 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:33.238 +05:30 [WRN] No store type was specified for the decimal property 'BalanceAfter' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:33.240 +05:30 [WRN] No store type was specified for the decimal property 'BalanceBefore' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-29 15:02:38.012 +05:30 [INF] Executed DbCommand (431ms) [Parameters=[@email='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[CreatedAt], [s].[Email], [s].[FullName], [s].[IsActive], [s].[IsEmailVerified], [s].[IsPhoneVerified], [s].[LastLoginAt], [s].[PasswordHash], [s].[Phone], [s].[ProfileImageUrl], [s].[Role], [s].[UpdatedAt], [s].[Id0], [s].[Balance], [s].[CreatedAt0], [s].[Currency], [s].[LastUpdated], [s].[UserId], [r].[Id], [r].[CreatedAt], [r].[ExpiresAt], [r].[RevokedAt], [r].[Token], [r].[UserId]
+FROM (
+    SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FullName], [u].[IsActive], [u].[IsEmailVerified], [u].[IsPhoneVerified], [u].[LastLoginAt], [u].[PasswordHash], [u].[Phone], [u].[ProfileImageUrl], [u].[Role], [u].[UpdatedAt], [w].[Id] AS [Id0], [w].[Balance], [w].[CreatedAt] AS [CreatedAt0], [w].[Currency], [w].[LastUpdated], [w].[UserId]
+    FROM [Users] AS [u]
+    LEFT JOIN [Wallets] AS [w] ON [u].[Id] = [w].[UserId]
+    WHERE [u].[Email] = @email
+) AS [s]
+LEFT JOIN [RefreshTokens] AS [r] ON [s].[Id] = [r].[UserId]
+ORDER BY [s].[Id], [s].[Id0]
+2026-11-29 15:03:13.039 +05:30 [INF] Executed DbCommand (257ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (DbType = DateTime2), @p3='?' (DbType = DateTime2), @p4='?' (Size = 500), @p5='?' (DbType = Guid), @p7='?' (DbType = Guid), @p6='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [RefreshTokens] ([Id], [CreatedAt], [ExpiresAt], [RevokedAt], [Token], [UserId])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+UPDATE [Users] SET [LastLoginAt] = @p6
+OUTPUT 1
+WHERE [Id] = @p7;
+2026-11-29 15:03:13.444 +05:30 [INF] User logged in: admin@adrover.in
+2026-11-29 15:03:13.478 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Auth.AuthResponse, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-29 15:03:13.551 +05:30 [INF] Executed action Adrover.Api.Controllers.AuthController.AdminLogin (Adrover.Api) in 43671.2071ms
+2026-11-29 15:03:13.556 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AuthController.AdminLogin (Adrover.Api)'
+2026-11-29 15:03:13.577 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7100/api/v1/auth/admin-login - 200 null application/json; charset=utf-8 44231.6325ms
+2026-11-29 15:03:15.793 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - null null
+2026-11-29 15:03:15.795 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/summary - null null
+2026-11-29 15:03:15.834 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:03:15.838 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:03:15.841 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - 204 null null 47.7722ms
+2026-11-29 15:03:15.843 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/summary - 204 null null 48.4183ms
+2026-11-29 15:03:15.847 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - null null
+2026-11-29 15:03:15.853 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/admin/dashboard/summary - null null
+2026-11-29 15:03:15.870 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:03:15.870 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:03:15.879 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:03:15.879 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:03:16.083 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api)'
+2026-11-29 15:03:16.083 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api)'
+2026-11-29 15:03:16.107 +05:30 [INF] Route matched with {action = "GetDashboardSummary", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDashboardSummary(System.Threading.CancellationToken) on controller Adrover.Api.Controllers.AdminController (Adrover.Api).
+2026-11-29 15:03:16.108 +05:30 [INF] Route matched with {action = "GetOperationsOverview", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOperationsOverview(System.String, System.Threading.CancellationToken) on controller Adrover.Api.Controllers.AdminController (Adrover.Api).
+2026-11-29 15:03:17.181 +05:30 [INF] Executed DbCommand (264ms) [Parameters=[@rangeStartUtc='?' (DbType = DateTime2), @rangeEndUtc='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[PlayedAt], [a].[TotalPlays]
+FROM [AdPlays] AS [a]
+WHERE [a].[PlayedAt] >= @rangeStartUtc AND [a].[PlayedAt] < @rangeEndUtc
+2026-11-29 15:03:17.486 +05:30 [INF] Executed DbCommand (268ms) [Parameters=[@rangeStartUtc='?' (DbType = DateTime2), @rangeEndUtc='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[CreatedAt], [p].[Status], [p].[Amount]
+FROM [Payments] AS [p]
+WHERE [p].[CreatedAt] >= @rangeStartUtc AND [p].[CreatedAt] < @rangeEndUtc AND [p].[Status] IN (3, 5)
+2026-11-29 15:03:17.831 +05:30 [INF] Executed DbCommand (255ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Status], COUNT(*) AS [Count]
+FROM [Advertisements] AS [a]
+GROUP BY [a].[Status]
+2026-11-29 15:03:18.174 +05:30 [INF] Executed DbCommand (252ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+2026-11-29 15:03:18.318 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.AdminOperationsOverviewDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-29 15:03:18.399 +05:30 [INF] Executed action Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api) in 2282.9704ms
+2026-11-29 15:03:18.404 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api)'
+2026-11-29 15:03:18.412 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - 200 null application/json; charset=utf-8 2564.9909ms
+2026-11-29 15:03:18.674 +05:30 [INF] Executed DbCommand (276ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COALESCE(SUM([p].[Amount]), 0.0)
+FROM [Payments] AS [p]
+WHERE [p].[Status] = 3
+2026-11-29 15:03:18.987 +05:30 [INF] Executed DbCommand (274ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Users] AS [u]
+WHERE [u].[Role] = 2
+2026-11-29 15:03:19.321 +05:30 [INF] Executed DbCommand (284ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Enquiries] AS [e]
+2026-11-29 15:03:19.617 +05:30 [ERR] Failed executing DbCommand (272ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Drivers] AS [d]
+WHERE [d].[IsActive] = CAST(1 AS bit)
+2026-11-29 15:03:19.711 +05:30 [ERR] An exception occurred while iterating over the results of a query for context type 'Adrover.Data.Context.AdRoverDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:ee64933e-50b4-4999-96d7-7086299fb294
+Error Number:208,State:1,Class:16
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:ee64933e-50b4-4999-96d7-7086299fb294
+Error Number:208,State:1,Class:16
+2026-11-29 15:03:19.830 +05:30 [ERR] Error retrieving dashboard summary
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Adrover.Api.Controllers.AdminController.GetDashboardSummary(CancellationToken cancellationToken) in C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api\Controllers\AdminController.cs:line 514
+ClientConnectionId:ee64933e-50b4-4999-96d7-7086299fb294
+Error Number:208,State:1,Class:16
+2026-11-29 15:03:20.019 +05:30 [INF] Executing ObjectResult, writing value of type 'Adrover.Application.DTOs.ApiErrorResponse'.
+2026-11-29 15:03:20.030 +05:30 [INF] Executed action Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api) in 3918.0759ms
+2026-11-29 15:03:20.038 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api)'
+2026-11-29 15:03:20.048 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/admin/dashboard/summary - 500 null application/json; charset=utf-8 4194.9902ms
+2026-11-29 15:03:44.600 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/admin/dashboard/summary - null null
+2026-11-29 15:03:46.736 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api)'
+2026-11-29 15:03:46.739 +05:30 [INF] Route matched with {action = "GetDashboardSummary", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDashboardSummary(System.Threading.CancellationToken) on controller Adrover.Api.Controllers.AdminController (Adrover.Api).
+2026-11-29 15:03:47.075 +05:30 [INF] Executed DbCommand (254ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COALESCE(SUM([p].[Amount]), 0.0)
+FROM [Payments] AS [p]
+WHERE [p].[Status] = 3
+2026-11-29 15:03:47.345 +05:30 [INF] Executed DbCommand (258ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Users] AS [u]
+WHERE [u].[Role] = 2
+2026-11-29 15:03:47.615 +05:30 [INF] Executed DbCommand (252ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Enquiries] AS [e]
+2026-11-29 15:03:47.908 +05:30 [ERR] Failed executing DbCommand (259ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Drivers] AS [d]
+WHERE [d].[IsActive] = CAST(1 AS bit)
+2026-11-29 15:03:47.916 +05:30 [ERR] An exception occurred while iterating over the results of a query for context type 'Adrover.Data.Context.AdRoverDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:ee64933e-50b4-4999-96d7-7086299fb294
+Error Number:208,State:1,Class:16
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:ee64933e-50b4-4999-96d7-7086299fb294
+Error Number:208,State:1,Class:16
+2026-11-29 15:03:48.007 +05:30 [ERR] Error retrieving dashboard summary
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Adrover.Api.Controllers.AdminController.GetDashboardSummary(CancellationToken cancellationToken) in C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api\Controllers\AdminController.cs:line 514
+ClientConnectionId:ee64933e-50b4-4999-96d7-7086299fb294
+Error Number:208,State:1,Class:16
+2026-11-29 15:03:48.026 +05:30 [INF] Executing ObjectResult, writing value of type 'Adrover.Application.DTOs.ApiErrorResponse'.
+2026-11-29 15:03:48.033 +05:30 [INF] Executed action Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api) in 1289.9733ms
+2026-11-29 15:03:48.037 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api)'
+2026-11-29 15:03:48.039 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/admin/dashboard/summary - 500 null application/json; charset=utf-8 3438.951ms
+2026-11-29 15:03:48.124 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/favicon.ico - null null
+2026-11-29 15:03:48.140 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/favicon.ico - 404 0 null 15.9728ms
+2026-11-29 15:03:48.157 +05:30 [INF] Request reached the end of the middleware pipeline without being handled by application code. Request path: GET https://localhost:7100/favicon.ico, Response status code: 404
+2026-11-29 15:05:36.561 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/summary - null null
+2026-11-29 15:05:36.562 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - null null
+2026-11-29 15:05:36.602 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:05:36.631 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:05:36.644 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - 204 null null 81.0818ms
+2026-11-29 15:05:36.661 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/summary - 204 null null 101.6771ms
+2026-11-29 15:05:36.682 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - null null
+2026-11-29 15:05:36.682 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/admin/dashboard/summary - null null
+2026-11-29 15:05:36.711 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:05:36.712 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:05:36.750 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:05:36.779 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:05:36.852 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api)'
+2026-11-29 15:05:36.856 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api)'
+2026-11-29 15:05:36.900 +05:30 [INF] Route matched with {action = "GetOperationsOverview", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOperationsOverview(System.String, System.Threading.CancellationToken) on controller Adrover.Api.Controllers.AdminController (Adrover.Api).
+2026-11-29 15:05:36.901 +05:30 [INF] Route matched with {action = "GetDashboardSummary", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDashboardSummary(System.Threading.CancellationToken) on controller Adrover.Api.Controllers.AdminController (Adrover.Api).
+2026-11-29 15:05:41.886 +05:30 [INF] Executed DbCommand (260ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COALESCE(SUM([p].[Amount]), 0.0)
+FROM [Payments] AS [p]
+WHERE [p].[Status] = 3
+2026-11-29 15:05:41.889 +05:30 [INF] Executed DbCommand (257ms) [Parameters=[@rangeStartUtc='?' (DbType = DateTime2), @rangeEndUtc='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[PlayedAt], [a].[TotalPlays]
+FROM [AdPlays] AS [a]
+WHERE [a].[PlayedAt] >= @rangeStartUtc AND [a].[PlayedAt] < @rangeEndUtc
+2026-11-29 15:05:43.473 +05:30 [INF] Executed DbCommand (1,539ms) [Parameters=[@rangeStartUtc='?' (DbType = DateTime2), @rangeEndUtc='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[CreatedAt], [p].[Status], [p].[Amount]
+FROM [Payments] AS [p]
+WHERE [p].[CreatedAt] >= @rangeStartUtc AND [p].[CreatedAt] < @rangeEndUtc AND [p].[Status] IN (3, 5)
+2026-11-29 15:05:43.473 +05:30 [INF] Executed DbCommand (310ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Users] AS [u]
+WHERE [u].[Role] = 2
+2026-11-29 15:05:43.798 +05:30 [INF] Executed DbCommand (274ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Status], COUNT(*) AS [Count]
+FROM [Advertisements] AS [a]
+GROUP BY [a].[Status]
+2026-11-29 15:05:43.833 +05:30 [INF] Executed DbCommand (242ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Enquiries] AS [e]
+2026-11-29 15:05:44.260 +05:30 [INF] Executed DbCommand (348ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+2026-11-29 15:05:44.260 +05:30 [ERR] Failed executing DbCommand (349ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Drivers] AS [d]
+WHERE [d].[IsActive] = CAST(1 AS bit)
+2026-11-29 15:05:44.276 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.AdminOperationsOverviewDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-29 15:05:44.288 +05:30 [ERR] An exception occurred while iterating over the results of a query for context type 'Adrover.Data.Context.AdRoverDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:69ff7af6-60d2-41a8-9c4b-9a3b9399de6e
+Error Number:208,State:1,Class:16
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:69ff7af6-60d2-41a8-9c4b-9a3b9399de6e
+Error Number:208,State:1,Class:16
+2026-11-29 15:05:44.296 +05:30 [INF] Executed action Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api) in 7382.7223ms
+2026-11-29 15:05:44.353 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api)'
+2026-11-29 15:33:15.772 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - 200 null application/json; charset=utf-8 7729.8413ms
+2026-11-29 15:33:15.796 +05:30 [ERR] Error retrieving dashboard summary
+Microsoft.Data.SqlClient.SqlException (0x80131904): Invalid object name 'Drivers'.
+   at Microsoft.Data.SqlClient.SqlCommand.<>c.<ExecuteDbDataReaderAsync>b__195_0(Task`1 result)
+   at System.Threading.Tasks.ContinuationResultTaskFromResultTask`2.InnerInvoke()
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+--- End of stack trace from previous location ---
+   at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot, Thread threadPoolThread)
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Adrover.Api.Controllers.AdminController.GetDashboardSummary(CancellationToken cancellationToken) in C:\Users\ADMIN\source\repos\adrover-backend\src\Adrover.Api\Controllers\AdminController.cs:line 514
+ClientConnectionId:69ff7af6-60d2-41a8-9c4b-9a3b9399de6e
+Error Number:208,State:1,Class:16
+2026-11-29 15:33:16.460 +05:30 [INF] Executing ObjectResult, writing value of type 'Adrover.Application.DTOs.ApiErrorResponse'.
+2026-11-29 15:33:16.504 +05:30 [INF] Executed action Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api) in 1659577.5165ms
+2026-11-29 15:33:16.513 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api)'
+2026-11-29 15:33:16.530 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/admin/dashboard/summary - 500 null application/json; charset=utf-8 1659848.2065ms
+2026-11-29 15:33:32.576 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/summary - null null
+2026-11-29 15:33:32.577 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - null null
+2026-11-29 15:33:32.592 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:33:32.595 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:33:32.599 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - 204 null null 23.1737ms
+2026-11-29 15:33:32.600 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/admin/dashboard/summary - 204 null null 23.9674ms
+2026-11-29 15:33:32.614 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - null null
+2026-11-29 15:33:32.614 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/admin/dashboard/summary - null null
+2026-11-29 15:33:32.640 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:33:32.640 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:33:32.643 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:33:32.643 +05:30 [INF] CORS policy execution successful.
+2026-11-29 15:33:32.755 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '29-11-2026 09:48:11', Current time (UTC): '29-11-2026 10:03:32'.
+   at Microsoft.IdentityModel.Tokens.ValidatorUtilities.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+2026-11-29 15:33:32.755 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenExpiredException: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '29-11-2026 09:48:11', Current time (UTC): '29-11-2026 10:03:32'.
+   at Microsoft.IdentityModel.Tokens.ValidatorUtilities.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.Tokens.Validators.ValidateLifetime(Nullable`1 notBefore, Nullable`1 expires, SecurityToken securityToken, TokenValidationParameters validationParameters)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateTokenPayloadAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ValidateJWSAsync(JsonWebToken jsonWebToken, TokenValidationParameters validationParameters, BaseConfiguration configuration)
+2026-11-29 15:33:32.813 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '29-11-2026 09:48:11', Current time (UTC): '29-11-2026 10:03:32'.
+2026-11-29 15:33:32.816 +05:30 [INF] Bearer was not authenticated. Failure message: IDX10223: Lifetime validation failed. The token is expired. ValidTo (UTC): '29-11-2026 09:48:11', Current time (UTC): '29-11-2026 10:03:32'.
+2026-11-29 15:33:32.825 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api)'
+2026-11-29 15:33:32.825 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api)'
+2026-11-29 15:33:32.834 +05:30 [INF] Route matched with {action = "GetOperationsOverview", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetOperationsOverview(System.String, System.Threading.CancellationToken) on controller Adrover.Api.Controllers.AdminController (Adrover.Api).
+2026-11-29 15:33:32.834 +05:30 [INF] Route matched with {action = "GetDashboardSummary", controller = "Admin"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetDashboardSummary(System.Threading.CancellationToken) on controller Adrover.Api.Controllers.AdminController (Adrover.Api).
+2026-11-29 15:33:39.595 +05:30 [INF] Executed DbCommand (264ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COALESCE(SUM([p].[Amount]), 0.0)
+FROM [Payments] AS [p]
+WHERE [p].[Status] = 3
+2026-11-29 15:33:39.598 +05:30 [INF] Executed DbCommand (264ms) [Parameters=[@rangeStartUtc='?' (DbType = DateTime2), @rangeEndUtc='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[PlayedAt], [a].[TotalPlays]
+FROM [AdPlays] AS [a]
+WHERE [a].[PlayedAt] >= @rangeStartUtc AND [a].[PlayedAt] < @rangeEndUtc
+2026-11-29 15:33:39.937 +05:30 [INF] Executed DbCommand (331ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Users] AS [u]
+WHERE [u].[Role] = 2
+2026-11-29 15:33:39.937 +05:30 [INF] Executed DbCommand (328ms) [Parameters=[@rangeStartUtc='?' (DbType = DateTime2), @rangeEndUtc='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [p].[CreatedAt], [p].[Status], [p].[Amount]
+FROM [Payments] AS [p]
+WHERE [p].[CreatedAt] >= @rangeStartUtc AND [p].[CreatedAt] < @rangeEndUtc AND [p].[Status] IN (3, 5)
+2026-11-29 15:33:40.273 +05:30 [INF] Executed DbCommand (325ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Enquiries] AS [e]
+2026-11-29 15:33:40.276 +05:30 [INF] Executed DbCommand (323ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Status], COUNT(*) AS [Count]
+FROM [Advertisements] AS [a]
+GROUP BY [a].[Status]
+2026-11-29 15:33:40.647 +05:30 [INF] Executed DbCommand (253ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Drivers] AS [d]
+WHERE [d].[IsActive] = CAST(1 AS bit)
+2026-11-29 15:33:40.668 +05:30 [INF] Executed DbCommand (255ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+2026-11-29 15:33:40.686 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.AdminOperationsOverviewDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-29 15:33:40.694 +05:30 [INF] Executed action Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api) in 7851.8979ms
+2026-11-29 15:33:40.697 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdminController.GetOperationsOverview (Adrover.Api)'
+2026-11-29 15:33:40.699 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/admin/dashboard/operations-overview?range=monthly - 200 null application/json; charset=utf-8 8085.4983ms
+2026-11-29 15:33:41.057 +05:30 [INF] Executed DbCommand (259ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[Status] = 1
+2026-11-29 15:33:41.394 +05:30 [INF] Executed DbCommand (331ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+2026-11-29 15:33:42.069 +05:30 [INF] Executed DbCommand (257ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT COALESCE(SUM(CAST([a].[TotalPlays] AS bigint)), CAST(0 AS bigint))
+FROM [AdPlays] AS [a]
+2026-11-29 15:33:42.096 +05:30 [INF] Dashboard summary retrieved
+2026-11-29 15:33:42.101 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.AdminDashboardSummaryDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-29 15:33:42.141 +05:30 [INF] Executed action Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api) in 9293.9237ms
+2026-11-29 15:33:42.145 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdminController.GetDashboardSummary (Adrover.Api)'
+2026-11-29 15:33:42.147 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/admin/dashboard/summary - 200 null application/json; charset=utf-8 9533.1684ms

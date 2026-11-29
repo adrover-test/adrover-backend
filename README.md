@@ -58,24 +58,21 @@ API will be available at: `https://localhost:7000` or `http://localhost:5000`
 After applying the database schema, run the seed explicitly from `src\Adrover.Api`:
 
 ```powershell
-$secret = Read-Host "Admin password" -AsSecureString
-try {
-    $env:ADROVER_SEED_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new("", $secret).Password
-    $env:ADROVER_SEED_ADMIN_PHONE = Read-Host "Unique phone (required for a new admin)"
-    dotnet run -- --seed-admin
-} finally {
-    Remove-Item Env:\ADROVER_SEED_ADMIN_PASSWORD, Env:\ADROVER_SEED_ADMIN_PHONE -ErrorAction SilentlyContinue
-    $secret.Dispose()
-}
+dotnet run -- --seed-admin
 ```
 
-Alternatively, supply `ADROVER_SEED_ADMIN_PASSWORD` through a secret manager. For a new account,
-`ADROVER_SEED_ADMIN_PHONE` must be a unique phone number (maximum 20 characters).
+The command reads `AdminSeed:Password` and `AdminSeed:Phone` from configuration, including the
+gitignored `appsettings.local.json` in `src\Adrover.Api`. Keep passwords out of tracked settings.
+The local settings file is excluded from build and publish output.
+Alternatively, supply `ADROVER_SEED_ADMIN_PASSWORD` and `ADROVER_SEED_ADMIN_PHONE` through the
+process environment; these override the corresponding configuration values. For a new account,
+the phone must be unique and at most 20 characters long.
 The command uses the configured `ConnectionStrings:DefaultConnection`. It creates or updates
 `Admin@adrover.in` as an active SuperAdmin (role 1), hashes the supplied password with BCrypt,
-and preserves an existing phone number. Running it again resets the password and revokes existing
+and updates the phone when one is provided (otherwise preserving the existing phone). Running it again resets the password and revokes existing
 refresh tokens; already-issued access tokens remain valid until they expire. It does not run
-automatically on API startup. Remove the password from the environment after running the command.
+automatically on API startup. Local settings store the password in plaintext; restrict access to
+that file and remove it when it is no longer needed.
 
 ## Project Structure
 

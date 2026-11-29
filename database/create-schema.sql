@@ -280,3 +280,138 @@ CREATE INDEX [IX_WalletTransactions_WalletId] ON [WalletTransactions] ([WalletId
 GO
 
 
+CREATE TABLE [Drivers] (
+    [Id] uniqueidentifier NOT NULL,
+    [FullName] nvarchar(120) NOT NULL,
+    [Phone] nvarchar(20) NOT NULL,
+    [Email] nvarchar(255) NOT NULL,
+    [VehicleNumber] nvarchar(20) NOT NULL,
+    [VehicleModel] nvarchar(120) NOT NULL,
+    [ServiceArea] nvarchar(120) NOT NULL,
+    [ScreenId] nvarchar(50) NOT NULL,
+    [Status] nvarchar(20) NOT NULL,
+    [IsActive] bit NOT NULL,
+    [PasswordHash] nvarchar(max) NOT NULL,
+    [CreatedBy] nvarchar(255) NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NULL,
+    [LastLoginAt] datetime2 NULL,
+    [Address] nvarchar(300) NULL,
+    [PreferredLanguage] nvarchar(2) NULL,
+    [PhotoBlobName] nvarchar(500) NULL,
+    CONSTRAINT [PK_Drivers] PRIMARY KEY ([Id])
+);
+GO
+
+CREATE TABLE [DriverAssignments] (
+    [Id] uniqueidentifier NOT NULL,
+    [DriverId] uniqueidentifier NOT NULL,
+    [AdvertisementId] uniqueidentifier NOT NULL,
+    [ScheduledAt] datetime2 NOT NULL,
+    [TargetPlays] bigint NOT NULL,
+    [RatePerPlay] decimal(18,4) NOT NULL,
+    [Status] nvarchar(20) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_DriverAssignments] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_DriverAssignments_Drivers_DriverId] FOREIGN KEY ([DriverId]) REFERENCES [Drivers] ([Id]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_DriverAssignments_Advertisements_AdvertisementId] FOREIGN KEY ([AdvertisementId]) REFERENCES [Advertisements] ([Id]) ON DELETE NO ACTION
+);
+GO
+
+CREATE TABLE [DriverPlaybacks] (
+    [Id] uniqueidentifier NOT NULL,
+    [AssignmentId] uniqueidentifier NOT NULL,
+    [RequestId] uniqueidentifier NOT NULL,
+    [Plays] bigint NOT NULL,
+    [Amount] decimal(18,4) NOT NULL,
+    [PlayedAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_DriverPlaybacks] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_DriverPlaybacks_DriverAssignments_AssignmentId] FOREIGN KEY ([AssignmentId]) REFERENCES [DriverAssignments] ([Id]) ON DELETE NO ACTION
+);
+GO
+
+CREATE TABLE [DriverPayouts] (
+    [Id] uniqueidentifier NOT NULL,
+    [DriverId] uniqueidentifier NOT NULL,
+    [TransactionId] nvarchar(100) NOT NULL,
+    [Amount] decimal(18,2) NOT NULL,
+    [Status] nvarchar(20) NOT NULL,
+    [Reference] nvarchar(200) NULL,
+    [PeriodStart] datetime2 NOT NULL,
+    [PeriodEnd] datetime2 NOT NULL,
+    [ScheduledAt] datetime2 NOT NULL,
+    [PaidAt] datetime2 NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_DriverPayouts] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_DriverPayouts_Drivers_DriverId] FOREIGN KEY ([DriverId]) REFERENCES [Drivers] ([Id]) ON DELETE NO ACTION
+);
+GO
+
+CREATE TABLE [DriverNotifications] (
+    [Id] uniqueidentifier NOT NULL,
+    [DriverId] uniqueidentifier NOT NULL,
+    [Title] nvarchar(255) NOT NULL,
+    [Message] nvarchar(2000) NOT NULL,
+    [Type] nvarchar(100) NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [IsRead] bit NOT NULL,
+    CONSTRAINT [PK_DriverNotifications] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_DriverNotifications_Drivers_DriverId] FOREIGN KEY ([DriverId]) REFERENCES [Drivers] ([Id]) ON DELETE NO ACTION
+);
+GO
+
+CREATE TABLE [DriverIssues] (
+    [Id] uniqueidentifier NOT NULL,
+    [DriverId] uniqueidentifier NOT NULL,
+    [RequestId] uniqueidentifier NOT NULL,
+    [AdvertisementId] uniqueidentifier NULL,
+    [Category] nvarchar(50) NOT NULL,
+    [Description] nvarchar(2000) NOT NULL,
+    [Status] nvarchar(20) NOT NULL,
+    [Language] nvarchar(2) NOT NULL,
+    [ContactMobile] nvarchar(20) NOT NULL,
+    [VehicleRegistration] nvarchar(20) NOT NULL,
+    [OccurredAt] datetime2 NOT NULL,
+    [AttachmentBlobName] nvarchar(500) NULL,
+    [AdminResponse] nvarchar(2000) NULL,
+    [Confirmed] bit NOT NULL,
+    [CreatedAt] datetime2 NOT NULL,
+    [UpdatedAt] datetime2 NOT NULL,
+    CONSTRAINT [PK_DriverIssues] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_DriverIssues_Drivers_DriverId] FOREIGN KEY ([DriverId]) REFERENCES [Drivers] ([Id]) ON DELETE NO ACTION,
+    CONSTRAINT [FK_DriverIssues_Advertisements_AdvertisementId] FOREIGN KEY ([AdvertisementId]) REFERENCES [Advertisements] ([Id]) ON DELETE NO ACTION
+);
+GO
+
+CREATE TABLE [DriverIssueHistory] (
+    [Id] uniqueidentifier NOT NULL,
+    [IssueId] uniqueidentifier NOT NULL,
+    [Status] nvarchar(20) NOT NULL,
+    [Note] nvarchar(2000) NULL,
+    [By] nvarchar(10) NOT NULL,
+    [At] datetime2 NOT NULL,
+    CONSTRAINT [PK_DriverIssueHistory] PRIMARY KEY ([Id]),
+    CONSTRAINT [FK_DriverIssueHistory_DriverIssues_IssueId] FOREIGN KEY ([IssueId]) REFERENCES [DriverIssues] ([Id]) ON DELETE CASCADE
+);
+GO
+
+CREATE UNIQUE INDEX [IX_Drivers_Phone] ON [Drivers] ([Phone]);
+GO
+CREATE UNIQUE INDEX [IX_Drivers_VehicleNumber] ON [Drivers] ([VehicleNumber]);
+GO
+CREATE UNIQUE INDEX [IX_Drivers_ScreenId] ON [Drivers] ([ScreenId]);
+GO
+CREATE UNIQUE INDEX [IX_DriverAssignments_DriverId_AdvertisementId_ScheduledAt] ON [DriverAssignments] ([DriverId], [AdvertisementId], [ScheduledAt]);
+GO
+CREATE UNIQUE INDEX [IX_DriverPlaybacks_RequestId] ON [DriverPlaybacks] ([RequestId]);
+GO
+CREATE INDEX [IX_DriverPlaybacks_PlayedAt] ON [DriverPlaybacks] ([PlayedAt]);
+GO
+CREATE UNIQUE INDEX [IX_DriverPayouts_TransactionId] ON [DriverPayouts] ([TransactionId]);
+GO
+CREATE INDEX [IX_DriverNotifications_DriverId_CreatedAt] ON [DriverNotifications] ([DriverId], [CreatedAt]);
+GO
+CREATE UNIQUE INDEX [IX_DriverIssues_DriverId_RequestId] ON [DriverIssues] ([DriverId], [RequestId]);
+GO
+
+

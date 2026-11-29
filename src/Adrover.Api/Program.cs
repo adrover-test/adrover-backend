@@ -11,14 +11,16 @@ var builder = WebApplication.CreateBuilder(seedAdmin ? Array.Empty<string>() : a
 
 if (seedAdmin)
 {
+    builder.Configuration.AddJsonFile("appsettings.local.json", optional: true, reloadOnChange: false)
+        .AddEnvironmentVariables();
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
     if (string.IsNullOrWhiteSpace(connectionString))
         throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
     var options = new DbContextOptionsBuilder<AdRoverDbContext>().UseSqlServer(connectionString).Options;
     await using var db = new AdRoverDbContext(options);
     await AdminSeeder.SeedAsync(db, new PasswordService(),
-        Environment.GetEnvironmentVariable("ADROVER_SEED_ADMIN_PASSWORD"),
-        Environment.GetEnvironmentVariable("ADROVER_SEED_ADMIN_PHONE"));
+        Environment.GetEnvironmentVariable("ADROVER_SEED_ADMIN_PASSWORD") ?? builder.Configuration["AdminSeed:Password"],
+        Environment.GetEnvironmentVariable("ADROVER_SEED_ADMIN_PHONE") ?? builder.Configuration["AdminSeed:Phone"]);
     Console.WriteLine("Admin account seeded successfully.");
     return;
 }
