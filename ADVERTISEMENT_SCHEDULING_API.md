@@ -242,11 +242,11 @@ Settings (`Scheduling` section):
 | `LoopSeconds` | `180` | Length of one rotation loop on a screen |
 | `ReservedSharePercent` | `20` | Share of each loop kept for company or mandatory content |
 | `ReservedContentIds` | `[]` | Intelisa creative IDs for company and mandatory content |
-| `HouseAdContentId` | required | Intelisa creative ID used to fill commercial inventory not needed by contracted ads |
-| `MinuteScheduling` | `false` | Allow minute-level schedule windows when supported by the account |
-| `TargetAreaScreenIds` | required | Explicit area-to-screen mappings for paid campaigns |
+| `HouseAdContentId` | optional | Intelisa creative ID used to fill unused commercial inventory; leaving it unused is allowed |
+| `MinuteScheduling` | `true` | Allow minute-level schedule windows when supported by the account |
+| `MaxPlaysPerAdPerScreenPerDay` | `250` | Maximum planned plays for each ad on each cab each day |
 
-For each screen that is `ON` or was seen in the last 24 hours (`POST /api/v1/screens`):
+The daily scheduler fetches all screens; target-area mappings are not used. Each `ON` screen or otherwise recently active screen is eligible, but an explicit `OFF` screen is excluded even if seen in the last 24 hours (`POST /api/v1/screens`):
 
 ```
 LoopsPerDay                 = floor(OperatingHoursPerDay × 3600 / LoopSeconds)
@@ -276,46 +276,37 @@ previous day:
 
 ```
 CampaignDays(a)   = EndDate(a) − StartDate(a) + 1
-CompletedPlays(a) = reported plays through yesterday
+ElapsedDays(a)    = Today − StartDate(a) + 1
+CompletedPlays(a) = reported actual plays + provisionally reserved unreported allocations
 RemainingPlays(a) = max(0, TotalContractedPlays(a) − CompletedPlays(a))
-RemainingDays(a)  = EndDate(a) − max(Today, StartDate(a)) + 1
-DailyTarget(a)    = 0, if Today < StartDate or RemainingPlays = 0
-                    ceil(RemainingPlays(a) / RemainingDays(a)), otherwise
+ExpectedToDate(a) = ceil(TotalContractedPlays(a) × ElapsedDays(a) / CampaignDays(a))
+DailyTarget(a)    = min(RemainingPlays(a), max(0, ExpectedToDate(a) − CompletedPlays(a)))
+                   (zero outside the campaign dates)
+RequiredCabs(a)   = ceil(DailyTarget(a) / MaxPlaysPerAdPerScreenPerDay)
 ```
 
-On the start day, `RemainingDays = CampaignDays`, so the initial daily target is
-`ceil(TotalContractedPlays / CampaignDays)`. Recalculate each morning from reported
-actuals; missed or under-delivered plays are spread over the inclusive days still
-available. On the final campaign day, the target is all remaining contracted plays.
-If the target has already been fulfilled, it is zero and the campaign creative is
-not scheduled again.
+Recalculate each morning for ready, paid starting-today and in-progress campaigns.
+Confirmed missed plays are added to today's demand. Reports that have not arrived
+are not treated as zero: prior possibly applied schedules remain provisionally
+reserved. Completed contracts receive no new allocations.
 
-Screen distribution is proportional to the commercial time available on each
-eligible screen. For an ad with a given play duration, compute how many whole plays
-fit on each screen, assign each screen its proportional share, and distribute the
-remaining whole plays by largest fractional remainder. Identical screens therefore
-receive equal shares.
+Choose the fewest available cabs that can accommodate each ad's demand, preferring
+those with the most remaining playback time. Divide the target equally over the
+chosen cabs; remainders differ by at most one play when capacity allows. Never
+exceed `MaxPlaysPerAdPerScreenPerDay` for the same ad/cab/day, including during the
+second redistribution pass. Different ads can use the same cab, but their combined
+playback seconds cannot exceed its commercial window. If there is insufficient
+fleet or time capacity, persist unmet plays as `ShortfallPlays` and mark the run
+partially succeeded; do not exceed the cap. Future days' recalculations include
+confirmed underdelivery. Existing same-day schedules are not duplicated or
+rewritten when settings change.
 
-Capacity check (all ads together):
-
-1. Compute each ad's demand in seconds: `DailyTarget × PlayDurationSeconds`.
-2. If total demand exceeds total commercial seconds, scale each campaign's play target
-   by the same capacity ratio, round down, then award remaining whole plays by largest
-   fractional remainder when their duration fits. This keeps the distribution fair
-   without exceeding screen capacity.
-3. Split each scaled target across available screens, respecting each screen's
-   remaining commercial seconds. Redistribute a screen's unusable remainder to other
-   screens where the creative fits. Record any unmet contracted plays as `shortfall`;
-   tomorrow's recalculation compensates for them.
-4. Record the shortfall when the estimated time windows do not fit. No `atRisk`
-   admin report is currently implemented.
-
-**Example:** contracted 10,000 plays across a 30-day campaign (start and end dates
-included), with 5 screens. On the first day, `ceil(10,000 / 30) = 334` plays are
-targeted (distributed as 67, 67, 67, 67, and 66 across available screens). If 300
-are reported for that day, the next day's target is `ceil(9,700 / 29) = 335`. The
-allocation starts on the campaign start date; it is not divided across days before
-the campaign begins.
+**Example:** a daily target of 1,000 at cap 250 uses four cabs with 250 each. If only
+750 are confirmed yesterday and another 1,000 are due today, today's target is
+1,250: use five available cabs with 250 each. Stopped cabs are excluded. If only
+three cabs are available for a 1,000-play target, plan 750 with shortfall 250.
+A target of 1,001 needs five cabs, shared as 201, 200, 200, 200, and 200.
+These are planned counts, not provider-enforced playback caps.
 
 ### 4.6 Step 4 – send to screens and fill completed campaigns with house ads
 
@@ -339,7 +330,7 @@ this guarantee without that capability.
 The planned plays are converted into estimated **time windows** per screen:
 
 ```
-WindowMinutes(a, screen) = ceil(PlannedPlays(a, screen) × LoopSeconds / 60)
+WindowMinutes(a, screen) = ceil(PlannedPlays(a, screen) × PlayDurationSeconds(a) / 60)
 ```
 
 The window is rounded up to whole hours for accounts without minute scheduling, and
