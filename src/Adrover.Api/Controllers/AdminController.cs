@@ -24,19 +24,33 @@ public class AdminController : ControllerBase
     private readonly IUserService _userService;
     private readonly AdRoverDbContext _dbContext;
     private readonly ILogger<AdminController> _logger;
+    private readonly CampaignRefundService _refunds;
 
     public AdminController(
         IAdvertisementService advertisementService,
         IPaymentService paymentService,
         IUserService userService,
         AdRoverDbContext dbContext,
-        ILogger<AdminController> logger)
+        ILogger<AdminController> logger,
+        CampaignRefundService refunds)
     {
         _advertisementService = advertisementService;
         _paymentService = paymentService;
         _userService = userService;
         _dbContext = dbContext;
         _logger = logger;
+        _refunds = refunds;
+    }
+
+    [HttpGet("advertisements/{advertisementId:guid}/refunds")]
+    public async Task<IActionResult> GetRefunds(Guid advertisementId)
+    {
+        Response.Headers.CacheControl = "no-store";
+        return Ok(new ApiResponse<CampaignRefundSummaryDto>
+        {
+            Success = true,
+            Data = await _refunds.GetSummaryAsync(advertisementId, refresh: true)
+        });
     }
 
     /// <summary>
@@ -427,7 +441,7 @@ public class AdminController : ControllerBase
 
             var revenueLookup = paymentRows
                 .GroupBy(item => GetBucketStart(item.CreatedAt, rangeKey))
-                .ToDictionary(group => group.Key, group => group.Sum(item => item.Status == PaymentStatus.Refunded ? -item.Amount : item.Amount));
+                .ToDictionary(group => group.Key, group => group.Sum(item => item.Status == PaymentStatus.Refunded ? 0m : item.Amount));
 
             var buckets = Enumerable.Range(0, bucketCount)
                 .Select(index => AddBucket(rangeStartUtc, index, rangeKey))
@@ -497,11 +511,6 @@ public class AdminController : ControllerBase
                 .Where(payment => payment.Status == PaymentStatus.Completed)
                 .Select(payment => (decimal?)payment.Amount)
                 .SumAsync(cancellationToken) ?? 0m;
-            var totalRefunded = await _dbContext.Payments.AsNoTracking()
-                .Where(payment => payment.Status == PaymentStatus.Refunded)
-                .Select(payment => (decimal?)payment.Amount)
-                .SumAsync(cancellationToken) ?? 0m;
-
             var summary = new AdminDashboardSummaryDto
             {
                 ClientsPresent = await _dbContext.Users.AsNoTracking()
@@ -515,7 +524,7 @@ public class AdminController : ControllerBase
                 TotalAdPlays = await _dbContext.AdPlays.AsNoTracking()
                     .Select(adPlay => (long?)adPlay.TotalPlays)
                     .SumAsync(cancellationToken) ?? 0L,
-                TotalRevenueTillDate = totalCollected - totalRefunded
+                TotalRevenueTillDate = totalCollected
             };
 
             _logger.LogInformation("Dashboard summary retrieved");

@@ -1,9 +1,27 @@
 using Serilog;
 using Adrover.Api.Configuration;
 using Adrover.Api.Middleware;
+using Adrover.Data.Context;
+using Adrover.Infrastructure.Services;
+using Microsoft.EntityFrameworkCore;
 using System.Threading.RateLimiting;
 
-var builder = WebApplication.CreateBuilder(args);
+var seedAdmin = args.Length == 1 && args[0] == "--seed-admin";
+var builder = WebApplication.CreateBuilder(seedAdmin ? Array.Empty<string>() : args);
+
+if (seedAdmin)
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+    if (string.IsNullOrWhiteSpace(connectionString))
+        throw new InvalidOperationException("ConnectionStrings:DefaultConnection is not configured.");
+    var options = new DbContextOptionsBuilder<AdRoverDbContext>().UseSqlServer(connectionString).Options;
+    await using var db = new AdRoverDbContext(options);
+    await AdminSeeder.SeedAsync(db, new PasswordService(),
+        Environment.GetEnvironmentVariable("ADROVER_SEED_ADMIN_PASSWORD"),
+        Environment.GetEnvironmentVariable("ADROVER_SEED_ADMIN_PHONE"));
+    Console.WriteLine("Admin account seeded successfully.");
+    return;
+}
 
 var configuredJwtKey = builder.Configuration["Jwt:SecretKey"];
 if (!builder.Environment.IsDevelopment() &&

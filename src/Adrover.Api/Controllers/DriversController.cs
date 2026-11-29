@@ -36,6 +36,7 @@ public sealed partial class DriversController(
         if (phone == null || Encoding.UTF8.GetByteCount(request.Password) > 72)
             throw new AuthenticationException("Invalid mobile number or password");
 
+
         var driver = await db.Drivers.SingleOrDefaultAsync(d => d.Phone == phone, cancellationToken);
         if (driver == null)
         {

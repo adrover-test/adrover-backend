@@ -121,6 +121,7 @@ public static class ServiceConfiguration
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IAdvertisementService, AdvertisementService>();
         services.AddScoped<IPaymentService, PaymentService>();
+        services.AddScoped<CampaignRefundService>();
         services.AddScoped<IWalletService, WalletService>();
         services.AddScoped<INotificationService, NotificationService>();
 
