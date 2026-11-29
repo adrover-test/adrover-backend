@@ -13,6 +13,7 @@ using Adrover.Api.Middleware;
 using Adrover.Application.DTOs.Advertisement;
 using Adrover.Application.Services;
 using Adrover.Data.Context;
+using Adrover.Domain.Entities;
 using Adrover.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -52,6 +53,37 @@ try
     {
         var db = scope.ServiceProvider.GetRequiredService<AdRoverDbContext>();
         await db.Database.EnsureCreatedAsync();
+        var passwords = new PasswordService();
+        try
+        {
+            await AdminSeeder.SeedAsync(db, passwords, "ExamplePassword1!", null);
+            throw new Exception("Admin seed must require a phone for a new account");
+        }
+        catch (InvalidOperationException ex) when (ex.Message.Contains("ADROVER_SEED_ADMIN_PHONE")) { }
+        await AdminSeeder.SeedAsync(db, passwords, "ExamplePassword1!", "919000000099");
+        var seededAdmin = await db.Users.SingleAsync(u => u.Email == "Admin@adrover.in");
+        Check(seededAdmin.Role == UserRole.SuperAdmin && seededAdmin.FullName == "Admin"
+            && seededAdmin.PasswordHash != "ExamplePassword1!"
+            && passwords.VerifyPassword("ExamplePassword1!", seededAdmin.PasswordHash),
+            "Admin seed must create a SuperAdmin with a BCrypt password");
+        seededAdmin.Email = "admin@adrover.in";
+        seededAdmin.Role = UserRole.Client;
+        seededAdmin.IsActive = false;
+        db.RefreshTokens.Add(new RefreshToken
+        {
+            Id = Guid.NewGuid(), UserId = seededAdmin.Id, Token = "seed-test-refresh",
+            CreatedAt = DateTime.UtcNow, ExpiresAt = DateTime.UtcNow.AddDays(1)
+        });
+        await db.SaveChangesAsync();
+        db.ChangeTracker.Clear();
+        await AdminSeeder.SeedAsync(db, passwords, "NewExamplePassword1!", null);
+        var updatedAdmin = await db.Users.SingleAsync(u => u.Id == seededAdmin.Id);
+        Check(await db.Users.CountAsync() == 1 && updatedAdmin.Role == UserRole.SuperAdmin
+            && updatedAdmin.IsActive && updatedAdmin.Phone == "919000000099"
+            && passwords.VerifyPassword("NewExamplePassword1!", updatedAdmin.PasswordHash)
+            && !passwords.VerifyPassword("ExamplePassword1!", updatedAdmin.PasswordHash)
+            && (await db.RefreshTokens.SingleAsync()).RevokedAt != null,
+            "Admin seed must update the existing account, preserve phone and revoke refresh tokens");
         // Exercise the additive migration against a pre-upgrade schema, twice.
         await db.Database.ExecuteSqlRawAsync("ALTER TABLE [Advertisements] DROP COLUMN [RegistrationProgress]");
         var migration = await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "registration-drafts.sql"));
@@ -66,6 +98,10 @@ try
     }
     await app.StartAsync();
     using var client = new HttpClient { BaseAddress = new Uri(app.Urls.Single()) };
+    await ExpectStatus(await client.PostAsJsonAsync("/api/v1/auth/admin-login", new
+    {
+        email = "Admin@adrover.in", password = "NewExamplePassword1!"
+    }), HttpStatusCode.OK);
     var id = Guid.NewGuid();
     var progress = new RegistrationDraftRequest
     {
@@ -554,6 +590,10 @@ sealed class TestGateway : IPaymentGatewayService
     public Task<RazorpayPaymentDetails> GetPaymentDetailsAsync(string paymentId) => Task.FromResult(Payments.Values.Single(p => p.Id == paymentId));
     public Task<IReadOnlyList<RazorpayPaymentDetails>> GetOrderPaymentsAsync(string orderId) =>
         Task.FromResult<IReadOnlyList<RazorpayPaymentDetails>>(Payments.TryGetValue(orderId, out var payment) ? [payment] : []);
+    public Task<RazorpayRefund> RefundPaymentAsync(string paymentId, int amount, string idempotencyKey) =>
+        throw new NotSupportedException("Refunds are not exercised by registration tests.");
+    public Task<RazorpayRefund> GetRefundAsync(string paymentId, string refundId) =>
+        throw new NotSupportedException("Refunds are not exercised by registration tests.");
     public async Task<RazorpayPaymentDetails> CapturePaymentAsync(string paymentId, int amount, string currency)
     {
         Interlocked.Increment(ref _captureCount);

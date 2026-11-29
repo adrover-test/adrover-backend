@@ -53,6 +53,30 @@ dotnet run
 
 API will be available at: `https://localhost:7000` or `http://localhost:5000`
 
+### Seed the administrator
+
+After applying the database schema, run the seed explicitly from `src\Adrover.Api`:
+
+```powershell
+$secret = Read-Host "Admin password" -AsSecureString
+try {
+    $env:ADROVER_SEED_ADMIN_PASSWORD = [System.Net.NetworkCredential]::new("", $secret).Password
+    $env:ADROVER_SEED_ADMIN_PHONE = Read-Host "Unique phone (required for a new admin)"
+    dotnet run -- --seed-admin
+} finally {
+    Remove-Item Env:\ADROVER_SEED_ADMIN_PASSWORD, Env:\ADROVER_SEED_ADMIN_PHONE -ErrorAction SilentlyContinue
+    $secret.Dispose()
+}
+```
+
+Alternatively, supply `ADROVER_SEED_ADMIN_PASSWORD` through a secret manager. For a new account,
+`ADROVER_SEED_ADMIN_PHONE` must be a unique phone number (maximum 20 characters).
+The command uses the configured `ConnectionStrings:DefaultConnection`. It creates or updates
+`Admin@adrover.in` as an active SuperAdmin (role 1), hashes the supplied password with BCrypt,
+and preserves an existing phone number. Running it again resets the password and revokes existing
+refresh tokens; already-issued access tokens remain valid until they expire. It does not run
+automatically on API startup. Remove the password from the environment after running the command.
+
 ## Project Structure
 
 ```

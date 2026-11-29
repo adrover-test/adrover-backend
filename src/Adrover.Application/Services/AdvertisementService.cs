@@ -21,6 +21,7 @@ public class AdvertisementService : IAdvertisementService
     private readonly IFileStorageService _fileStorageService;
     private readonly ILogger<AdvertisementService> _logger;
     private readonly AdRoverDbContext _db;
+    private readonly CampaignRefundService _refunds;
 
     private const long MaxVideoFileSize = 100 * 1024 * 1024; // 100MB
     private const long MaxImageFileSize = 10 * 1024 * 1024; // 10MB
@@ -33,9 +34,11 @@ public class AdvertisementService : IAdvertisementService
         IRepository<User> userRepository,
         IFileStorageService fileStorageService,
         ILogger<AdvertisementService> logger,
-        AdRoverDbContext db)
+        AdRoverDbContext db,
+        CampaignRefundService refunds)
     {
         _db = db;
+        _refunds = refunds;
         _advertisementRepository = advertisementRepository;
         _adPlayRepository = adPlayRepository;
         _userRepository = userRepository;
@@ -198,6 +201,8 @@ public class AdvertisementService : IAdvertisementService
 
     public async Task<AdvertisementDto> SubmitForApprovalAsync(Guid id, Guid clientId)
     {
+        await using var transaction = await _db.Database.BeginTransactionAsync();
+        await LockAdvertisement(id);
         var advertisement = await _advertisementRepository.GetByIdAsync(id);
         if (advertisement == null)
             throw new NotFoundException($"Advertisement with ID {id} not found");
@@ -215,6 +220,7 @@ public class AdvertisementService : IAdvertisementService
         advertisement.UpdatedAt = DateTime.UtcNow;
 
         await _advertisementRepository.UpdateAsync(advertisement);
+        await transaction.CommitAsync();
 
         _logger.LogInformation("Advertisement submitted for approval: {AdvertisementId}", id);
 
@@ -223,6 +229,8 @@ public class AdvertisementService : IAdvertisementService
 
     public async Task<AdvertisementDto> ApproveAdvertisementAsync(Guid id, string adminName)
     {
+        await using var transaction = await _db.Database.BeginTransactionAsync();
+        await LockAdvertisement(id);
         var advertisement = await _advertisementRepository.GetByIdAsync(id);
         if (advertisement == null)
             throw new NotFoundException($"Advertisement with ID {id} not found");
@@ -236,6 +244,7 @@ public class AdvertisementService : IAdvertisementService
         advertisement.UpdatedAt = DateTime.UtcNow;
 
         await _advertisementRepository.UpdateAsync(advertisement);
+        await transaction.CommitAsync();
 
         _logger.LogInformation("Advertisement approved: {AdvertisementId} by {AdminName}", id, adminName);
 
@@ -244,20 +253,40 @@ public class AdvertisementService : IAdvertisementService
 
     public async Task<AdvertisementDto> RejectAdvertisementAsync(Guid id, string rejectionReason, string adminName)
     {
+        if (string.IsNullOrWhiteSpace(rejectionReason) || rejectionReason.Trim().Length > 1000)
+            throw new Application.Exceptions.ValidationException("Provide a rejection reason of at most 1000 characters.");
+        await using var transaction = await _db.Database.BeginTransactionAsync();
+        await LockAdvertisement(id);
         var advertisement = await _advertisementRepository.GetByIdAsync(id);
         if (advertisement == null)
             throw new NotFoundException($"Advertisement with ID {id} not found");
 
-        if (advertisement.Status != AdvertisementStatus.Approved)
-            throw new Application.Exceptions.ValidationException("Only approved advertisements can be rejected");
+        CampaignSetup.EnsureNotStarted(advertisement);
+        if (advertisement.Status is not (AdvertisementStatus.PendingApproval or AdvertisementStatus.Approved or AdvertisementStatus.Rejected))
+            throw new Application.Exceptions.ValidationException("Only pending or approved campaigns that have not started can be rejected.");
+        if (await _db.AdScreenAllocations.AnyAsync(a => a.AdvertisementId == id
+            && (a.Status == "Sent" || a.Status == "Submitting" || a.Status == "Unconfirmed")))
+            throw new Application.Exceptions.ValidationException("This campaign has external schedules. Reconcile or remove them before rejection and refund.");
+        if (advertisement.Status == AdvertisementStatus.Rejected
+            && advertisement.RejectionReason != rejectionReason.Trim())
+            throw new Application.Exceptions.ValidationException("Use the original rejection reason when retrying its refund.");
+        var accountedFor = await _db.Payments.Where(p => p.AdvertisementId == id
+            && (p.Status == PaymentStatus.Completed || p.Status == PaymentStatus.Refunded))
+            .SumAsync(p => p.Amount);
+        if (advertisement.PaidAmount > accountedFor)
+            throw new Application.Exceptions.ValidationException("The paid amount has no matching captured payment record. Reconcile payment before rejection and refund.");
 
         advertisement.Status = AdvertisementStatus.Rejected;
-        advertisement.RejectionReason = rejectionReason;
+        advertisement.RejectionReason = rejectionReason.Trim();
         advertisement.ApprovedBy = adminName;
-        advertisement.RejectedAt = DateTime.UtcNow;
+        advertisement.RejectedAt ??= DateTime.UtcNow;
+        advertisement.ReadyForScheduling = false;
         advertisement.UpdatedAt = DateTime.UtcNow;
 
         await _advertisementRepository.UpdateAsync(advertisement);
+        await transaction.CommitAsync();
+        await transaction.DisposeAsync();
+        await _refunds.SubmitAsync(id);
 
         _logger.LogInformation("Advertisement rejected: {AdvertisementId} by {AdminName}", id, adminName);
 

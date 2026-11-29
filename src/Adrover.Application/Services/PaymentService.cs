@@ -22,6 +22,7 @@ public class PaymentService : IPaymentService
     private readonly IPaymentGatewayService _paymentGateway;
     private readonly ILogger<PaymentService> _logger;
     private readonly AdRoverDbContext _db;
+    private readonly CampaignRefundService _refunds;
 
     public PaymentService(
         IRepository<Payment> paymentRepository,
@@ -30,9 +31,11 @@ public class PaymentService : IPaymentService
         IRepository<Wallet> walletRepository,
         IPaymentGatewayService paymentGateway,
         ILogger<PaymentService> logger,
-        AdRoverDbContext db)
+        AdRoverDbContext db,
+        CampaignRefundService refunds)
     {
         _db = db;
+        _refunds = refunds;
         _paymentRepository = paymentRepository;
         _advertisementRepository = advertisementRepository;
         _userRepository = userRepository;
@@ -68,6 +71,8 @@ public class PaymentService : IPaymentService
 
         if (advertisement.ClientId != userId)
             throw new AuthorizationException("You can only pay for your own advertisements");
+        if (advertisement.Status is AdvertisementStatus.Rejected or AdvertisementStatus.Cancelled)
+            throw new Application.Exceptions.ValidationException("This campaign is no longer accepting payments.");
 
         var existing = (await _paymentRepository.FindAsync(p => p.AdvertisementId == advertisement.Id))
             .OrderByDescending(p => p.CreatedAt).FirstOrDefault();
@@ -259,6 +264,14 @@ public class PaymentService : IPaymentService
         {
             var root = document.RootElement;
             var eventName = root.GetProperty("event").GetString();
+            if (eventName is "refund.created" or "refund.processed" or "refund.failed")
+            {
+                var refund = root.GetProperty("payload").GetProperty("refund").GetProperty("entity");
+                await _refunds.ProcessWebhookAsync(
+                    refund.GetProperty("payment_id").GetString() ?? string.Empty,
+                    refund.GetProperty("id").GetString() ?? string.Empty);
+                return null;
+            }
             if (eventName is not ("payment.captured" or "order.paid" or "payment.failed" or "payment.authorized"))
                 return null;
 
@@ -336,6 +349,12 @@ public class PaymentService : IPaymentService
     private async Task SynchronizePaymentAsync(Payment payment, RazorpayPaymentDetails gatewayPayment)
     {
         ValidatePaymentDetails(payment, gatewayPayment);
+        var rejectedRefundedPayment = false;
+        if (gatewayPayment.Status == "refunded" && payment.AdvertisementId is Guid adId)
+        {
+            var ad = await _advertisementRepository.GetByIdAsync(adId);
+            rejectedRefundedPayment = ad?.Status == AdvertisementStatus.Rejected;
+        }
         if (payment.Status == PaymentStatus.Refunded ||
             (payment.Status == PaymentStatus.Completed && gatewayPayment.Status is not ("captured" or "refunded")))
             return;
@@ -354,6 +373,7 @@ public class PaymentService : IPaymentService
         var status = gatewayPayment.Status switch
         {
             "captured" => PaymentStatus.Completed,
+            "refunded" when rejectedRefundedPayment => PaymentStatus.Completed,
             "refunded" => PaymentStatus.Refunded,
             "failed" => PaymentStatus.Failed,
             "created" or "authorized" => PaymentStatus.Processing,
@@ -397,6 +417,12 @@ public class PaymentService : IPaymentService
         if (advertisement.Status == AdvertisementStatus.Draft && advertisement.RegistrationProgress != null)
             advertisement.Status = AdvertisementStatus.PendingApproval;
         advertisement.UpdatedAt = DateTime.UtcNow;
+        if (advertisement.Status == AdvertisementStatus.Rejected)
+        {
+            await _advertisementRepository.UpdateAsync(advertisement);
+            await _refunds.RefundAsync(advertisement, submit: true);
+            return;
+        }
         await ContentProcessingQueue.EnqueueIfReadyAsync(_db, advertisement, payment);
         await _advertisementRepository.UpdateAsync(advertisement);
     }

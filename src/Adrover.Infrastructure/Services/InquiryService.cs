@@ -27,26 +27,60 @@ public sealed class InquiryService(
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(20));
         try
         {
-            var result = channel switch
+            return channel switch
             {
-                "email" => await SendEmailMessageAsync(recipient, subject, message, null, timeout.Token),
+                "email" => await SendClientEmailAsync(recipient, subject, message, timeout.Token),
                 "sms" => await SendClientSmsAsync(recipient, message, timeout.Token),
-                _ => new DeliveryResult("Failed", "Unsupported message channel.")
+                _ => new("Failed", "Unsupported message channel.")
             };
-            if (result.Status != "Accepted")
-                logger.LogWarning("Client {Channel} follow-up: {Status}. {Error}", channel, result.Status, result.Error);
-            return result;
         }
         catch (Exception ex) when (ex is HttpRequestException or JsonException or OperationCanceledException
             or MailKit.Net.Smtp.SmtpProtocolException or System.Net.Sockets.SocketException or IOException)
         {
-            logger.LogWarning("Client {Channel} follow-up provider outcome is unknown: {FailureType}.",
-                channel, ex.GetType().Name);
+            logger.LogWarning("Client {Channel} provider outcome is unknown: {FailureType}.", channel, ex.GetType().Name);
             return new("Unknown", "Provider acceptance is unknown. Check delivery before sending another message.");
         }
     }
 
-    private async Task<DeliveryResult> SendClientSmsAsync(string phone, string message, CancellationToken ct)
+    private async Task<DeliveryResult> SendClientEmailAsync(string recipient, string subject, string body, CancellationToken token)
+    {
+        var host = configuration["Smtp:Host"];
+        var username = configuration["Smtp:Username"];
+        var password = configuration["Smtp:Password"];
+        var sender = configuration["Smtp:FromEmail"];
+        if (string.IsNullOrWhiteSpace(host) || !int.TryParse(configuration["Smtp:Port"], out var port)
+            || port < 1 || port > 65535 || string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password)
+            || !MailAddress.TryCreate(sender, out _) || !MailAddress.TryCreate(recipient, out _))
+            return new("Failed", "SMTP credentials or client/sender email are not configured correctly.");
+        try
+        {
+            var message = new MimeMessage();
+            message.From.Add(new MailboxAddress(configuration["Smtp:FromName"] ?? "Adrover", sender));
+            message.To.Add(MailboxAddress.Parse(recipient));
+            message.Subject = subject;
+            message.Body = new TextPart("plain") { Text = body };
+            using var smtp = new MailKit.Net.Smtp.SmtpClient { Timeout = 15000 };
+            var enableSsl = bool.TryParse(configuration["Smtp:EnableSsl"], out var ssl) ? ssl : port == 465;
+            var options = port switch
+            {
+                465 => SecureSocketOptions.SslOnConnect,
+                587 => SecureSocketOptions.StartTls,
+                _ => enableSsl ? SecureSocketOptions.SslOnConnect : SecureSocketOptions.Auto
+            };
+            await smtp.ConnectAsync(host, port, options, token);
+            await smtp.AuthenticateAsync(username, password, token);
+            await smtp.SendAsync(message, token);
+            return new("Accepted", null);
+        }
+        catch (Exception ex) when (ex is MailKit.Net.Smtp.SmtpCommandException or MailKit.Security.AuthenticationException
+            or MailKit.Security.SslHandshakeException or MailKit.ServiceNotAuthenticatedException or NotSupportedException)
+        {
+            logger.LogWarning("Client email rejected: {FailureType}.", ex.GetType().Name);
+            return new("Failed", "SMTP authentication or message submission was rejected.");
+        }
+    }
+
+    private async Task<DeliveryResult> SendClientSmsAsync(string phone, string message, CancellationToken token)
     {
         var recipient = NormalizePhone(phone);
         var authKey = configuration["Msg91:AuthKey"];
@@ -66,15 +100,14 @@ public sealed class InquiryService(
             })
         };
         request.Headers.Add("authkey", authKey);
-        using var response = await clients.CreateClient("notifications").SendAsync(request, ct);
+        using var response = await clients.CreateClient("notifications").SendAsync(request, token);
         if (!response.IsSuccessStatusCode)
             return (int)response.StatusCode >= 400 && (int)response.StatusCode < 500
                 ? new("Failed", Failure("MSG91", response))
                 : new("Unknown", "MSG91 acceptance is unknown. Check with the provider before resending.");
-        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(ct));
+        using var document = JsonDocument.Parse(await response.Content.ReadAsStringAsync(token));
         if (document.RootElement.ValueKind == JsonValueKind.Object
-            && document.RootElement.TryGetProperty("type", out var type)
-            && type.ValueKind == JsonValueKind.String)
+            && document.RootElement.TryGetProperty("type", out var type) && type.ValueKind == JsonValueKind.String)
         {
             if (type.GetString() == "success") return new("Accepted", null);
             if (type.GetString() == "error") return new("Failed", "MSG91 did not accept the SMS.");

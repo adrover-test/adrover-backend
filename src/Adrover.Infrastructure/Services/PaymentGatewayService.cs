@@ -9,6 +9,7 @@ using Microsoft.Extensions.Logging;
 namespace Adrover.Infrastructure.Services;
 
 public sealed record RazorpayOrder(string Id, int Amount, string Currency, string Status);
+public sealed record RazorpayRefund(string Id, string PaymentId, int Amount, string Currency, string Status);
 
 public sealed record RazorpayPaymentDetails(
     string Id,
@@ -33,6 +34,8 @@ public interface IPaymentGatewayService
     Task<RazorpayPaymentDetails> GetPaymentDetailsAsync(string paymentId);
     Task<IReadOnlyList<RazorpayPaymentDetails>> GetOrderPaymentsAsync(string orderId);
     Task<RazorpayPaymentDetails> CapturePaymentAsync(string paymentId, int amount, string currency);
+    Task<RazorpayRefund> RefundPaymentAsync(string paymentId, int amount, string idempotencyKey);
+    Task<RazorpayRefund> GetRefundAsync(string paymentId, string refundId);
 }
 
 public class RazorpayPaymentService : IPaymentGatewayService
@@ -57,6 +60,39 @@ public class RazorpayPaymentService : IPaymentGatewayService
     }
 
     public string KeyId => _keyId;
+
+    public async Task<RazorpayRefund> RefundPaymentAsync(string paymentId, int amount, string idempotencyKey)
+    {
+        EnsureApiCredentials();
+        if (amount <= 0) throw new ArgumentOutOfRangeException(nameof(amount));
+        using var response = await SendAsync(HttpMethod.Post,
+            $"/payments/{Uri.EscapeDataString(paymentId)}/refund",
+            new { amount, speed = "normal", receipt = idempotencyKey }, _keySecret, idempotencyKey);
+        using var document = await ReadJsonAsync(response);
+        return ParseRefund(document.RootElement);
+    }
+
+    public async Task<RazorpayRefund> GetRefundAsync(string paymentId, string refundId)
+    {
+        EnsureApiCredentials();
+        using var response = await SendAsync(HttpMethod.Get,
+            $"/payments/{Uri.EscapeDataString(paymentId)}/refunds/{Uri.EscapeDataString(refundId)}",
+            null, _keySecret);
+        using var document = await ReadJsonAsync(response);
+        return ParseRefund(document.RootElement);
+    }
+
+    private static RazorpayRefund ParseRefund(JsonElement value)
+    {
+        if (value.ValueKind != JsonValueKind.Object
+            || !value.TryGetProperty("id", out var id) || id.ValueKind != JsonValueKind.String
+            || !value.TryGetProperty("payment_id", out var paymentId) || paymentId.ValueKind != JsonValueKind.String
+            || !value.TryGetProperty("amount", out var amount) || amount.ValueKind != JsonValueKind.Number || !amount.TryGetInt32(out var paise)
+            || !value.TryGetProperty("currency", out var currency) || currency.ValueKind != JsonValueKind.String
+            || !value.TryGetProperty("status", out var status) || status.ValueKind != JsonValueKind.String)
+            throw new JsonException("Razorpay refund response is invalid.");
+        return new RazorpayRefund(id.GetString()!, paymentId.GetString()!, paise, currency.GetString()!, status.GetString()!);
+    }
 
     public async Task<RazorpayOrder> CreateOrderAsync(
         decimal amount,
@@ -185,11 +221,14 @@ public class RazorpayPaymentService : IPaymentGatewayService
         HttpMethod method,
         string path,
         object? payload,
-        string secret)
+        string secret,
+        string? refundIdempotencyKey = null)
     {
         using var request = new HttpRequestMessage(method, $"{RazorpayApiUrl}{path}");
         var token = Convert.ToBase64String(Encoding.UTF8.GetBytes($"{_keyId}:{secret}"));
         request.Headers.Authorization = new AuthenticationHeaderValue("Basic", token);
+        if (refundIdempotencyKey != null)
+            request.Headers.Add("X-Refund-Idempotency", refundIdempotencyKey);
         if (payload != null)
             request.Content = JsonContent.Create(payload);
 

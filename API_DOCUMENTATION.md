@@ -780,7 +780,31 @@ Persist the returned `orderId` in the frontend's order state so the status check
 ### 7. Razorpay Webhook
 **POST** `/api/payments/webhook`
 
-Configure this HTTPS URL in the Razorpay dashboard and set the matching `Razorpay:WebhookSecret` on the server. Subscribe to `payment.authorized`, `payment.captured`, `payment.failed`, and `order.paid`. The backend validates `X-Razorpay-Signature`, checks the order amount/currency, then reconciles against Razorpay, including capturing authorized payments when the browser has closed. Duplicate or delayed events do not downgrade a completed payment. Ignored event types return 200. Configure `Razorpay:KeyId` and `Razorpay:KeySecret` through secure configuration; use test-mode credentials to validate checkout before live payments.
+Configure this HTTPS URL in the Razorpay dashboard and set the matching `Razorpay:WebhookSecret` on the server. Subscribe to `payment.authorized`, `payment.captured`, `payment.failed`, `order.paid`, `refund.created`, `refund.processed`, and `refund.failed`. The backend validates `X-Razorpay-Signature`, checks the order amount/currency, then reconciles against Razorpay, including capturing authorized payments when the browser has closed. Duplicate or delayed events do not downgrade a completed payment. Ignored event types return 200. Configure `Razorpay:KeyId` and `Razorpay:KeySecret` through secure configuration; use test-mode credentials to validate checkout before live payments.
+
+### Rejecting campaigns and automatic refunds
+
+`POST /api/admin/advertisements/{id}/reject` requires a SuperAdmin bearer token
+and `{ "rejectionReason": "..." }` (1-1000 characters). Pending or approved,
+not-started campaigns may be rejected; externally submitted/unconfirmed schedules
+must first be reconciled. A rejection is saved before the service requests a
+full normal-speed Razorpay refund for each captured INR payment. Unpaid campaigns
+are rejected without a refund. Previously opened payment orders may still capture;
+payment reconciliation submits their refunds too. Keep payment webhooks enabled.
+
+`GET /api/admin/advertisements/{id}/refunds` (SuperAdmin) refreshes and returns
+the advertisement status and per-payment amount, currency, refund ID, status and
+error. `Pending` means Razorpay accepted a request but has not processed it;
+`Processed` means Razorpay reports processing complete, not necessarily that
+the customer's bank has credited it. `Failed` or `Unknown` requires attention.
+Repeating the reject request with the original reason uses a stable per-payment
+`X-Refund-Idempotency` key and identical amount/receipt; never create a second
+refund manually for an unknown result. If a failed refund has a Razorpay refund
+ID, reconcile it in the Razorpay dashboard rather than blindly submitting another.
+Verify failures and set up monitoring for incomplete refunds. Razorpay normal
+refund idempotency is available in India; use test-mode credentials before live
+operation. The refund metadata is persisted on existing payment rows, with no
+new migration. Already rejected campaigns are not bulk-refunded by deployment.
 
 ---
 
