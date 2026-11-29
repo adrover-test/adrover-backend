@@ -101,7 +101,7 @@ public sealed class DailyScheduler(
             run.ScreensUsed = outcomes.Where(item => item.Status == "Sent").Select(item => item.ScreenId).Distinct().Count();
             run.PlannedPlays = outcomes.Where(item => item.AdvertisementId != null).Sum(item => item.PlannedPlays);
             run.FinishedAtUtc = DateTime.UtcNow;
-            run.Status = run.BlockedCampaigns > 0 || outcomes.Any(item => item.Status is "Failed" or "Unconfirmed")
+            run.Status = run.BlockedCampaigns > 0 || run.ShortfallPlays > 0 || outcomes.Any(item => item.Status is "Failed" or "Unconfirmed")
                 ? "PartiallySucceeded"
                 : "Succeeded";
             await db.SaveChangesAsync(cancellationToken);
@@ -216,7 +216,7 @@ public sealed class DailyScheduler(
         DateOnly today,
         CancellationToken cancellationToken)
     {
-        var liveCampaigns = new List<(Advertisement Ad, string[] ScreenIds, long EffectiveCompletedPlays)>();
+        var liveCampaigns = new List<(Advertisement Ad, long EffectiveCompletedPlays)>();
         var blocked = 0;
         foreach (var ad in advertisements)
         {
@@ -244,21 +244,7 @@ public sealed class DailyScheduler(
             }
             var effectiveCompleted = Math.Min(ad.TargetPlays, checked(ad.ActualPlays + provisionalPlays.Value));
 
-            if (!_options.TargetAreaScreenIds.TryGetValue(ad.TargetArea, out var configuredScreenIds) || configuredScreenIds.Length == 0)
-            {
-                blocked++;
-                logger.LogWarning("Skipping advertisement {AdvertisementId}: no explicit screen mapping is configured for target area {TargetArea}.", ad.Id, ad.TargetArea);
-                continue;
-            }
-
-            var requestedIds = configuredScreenIds.Distinct(StringComparer.Ordinal).Where(screens.ContainsKey).ToArray();
-            if (requestedIds.Length == 0)
-            {
-                blocked++;
-                logger.LogWarning("Skipping advertisement {AdvertisementId}: no configured screen for target area {TargetArea} is available in Intelisa.", ad.Id, ad.TargetArea);
-                continue;
-            }
-            liveCampaigns.Add((ad, requestedIds, effectiveCompleted));
+            liveCampaigns.Add((ad, effectiveCompleted));
         }
 
         run.BlockedCampaigns = blocked;
@@ -267,33 +253,23 @@ public sealed class DailyScheduler(
             _ => DailyPlayAllocator.CalculateCommercialSecondsPerScreen(
                 _options.OperatingHoursPerDay, _options.LoopSeconds, _options.ReservedSharePercent),
             StringComparer.Ordinal);
-        var campaignScreenAllocations = new List<(Advertisement Ad, string ScreenId, long Plays)>();
-        var shortfall = 0L;
-
-        var groups = liveCampaigns.GroupBy(item => string.Join("|", item.ScreenIds.OrderBy(id => id, StringComparer.Ordinal)), StringComparer.Ordinal)
-            .OrderBy(group => group.Min(item => item.Ad.EndDate))
-            .ThenBy(group => group.Key, StringComparer.Ordinal);
-        foreach (var group in groups)
-        {
-            var mappedIds = group.First().ScreenIds;
-            var demands = group.Select(item => new CampaignPlayDemand(
-                item.Ad.Id,
-                DateOnly.FromDateTime(item.Ad.StartDate),
-                DateOnly.FromDateTime(item.Ad.EndDate),
-                item.Ad.TargetPlays,
-                item.EffectiveCompletedPlays,
-                Math.Max(5, (int)Math.Ceiling(item.Ad.VideoDurationSeconds)))).ToArray();
-            var capacities = mappedIds.Select(id => new ScreenCommercialCapacity(id, screenCapacities[id])).ToArray();
-            var plan = DailyPlayAllocator.Allocate(today, demands, capacities);
-            foreach (var allocation in plan.ScreenAllocations)
-            {
-                var ad = group.Single(item => item.Ad.Id == allocation.AdvertisementId).Ad;
-                campaignScreenAllocations.Add((ad, allocation.ScreenId, allocation.PlannedPlays));
-                screenCapacities[allocation.ScreenId] -= allocation.PlannedPlays * Math.Max(5, (int)Math.Ceiling(ad.VideoDurationSeconds));
-            }
-            shortfall += plan.Campaigns.Sum(item => item.Shortfall);
-        }
-        run.ShortfallPlays = shortfall;
+        var demands = liveCampaigns.Select(item => new CampaignPlayDemand(
+            item.Ad.Id,
+            DateOnly.FromDateTime(item.Ad.StartDate),
+            DateOnly.FromDateTime(item.Ad.EndDate),
+            item.Ad.TargetPlays,
+            item.EffectiveCompletedPlays,
+            Math.Max(5, (int)Math.Ceiling(item.Ad.VideoDurationSeconds)))).ToArray();
+        var capacities = screenCapacities.Select(item => new ScreenCommercialCapacity(item.Key, item.Value)).ToArray();
+        var plan = DailyPlayAllocator.Allocate(today, demands, capacities,
+            _options.MaxPlaysPerAdPerScreenPerDay, catchUpMissedPlays: true);
+        var adsById = liveCampaigns.ToDictionary(item => item.Ad.Id, item => item.Ad);
+        var campaignScreenAllocations = plan.ScreenAllocations.Select(item =>
+            (Ad: adsById[item.AdvertisementId], item.ScreenId, Plays: item.PlannedPlays)).ToArray();
+        run.ShortfallPlays = plan.Campaigns.Sum(item => item.Shortfall);
+        logger.LogInformation("Planned {Plays} plays for {Ads} ads across {Screens} available screens with per-ad per-screen cap {Cap}; shortfall {Shortfall}.",
+            plan.Campaigns.Sum(item => item.ScheduledPlays), liveCampaigns.Count, screens.Count,
+            _options.MaxPlaysPerAdPerScreenPerDay, run.ShortfallPlays);
 
         var totalStart = ParseTime(_options.OperatingWindowStartTime);
         var totalEnd = ParseTime(_options.OperatingWindowEndTime);
@@ -323,11 +299,12 @@ public sealed class DailyScheduler(
                     run.ShortfallPlays += planned.Plays;
                     continue;
                 }
-                var requestedMinutes = (int)Math.Ceiling(planned.Plays * (double)_options.LoopSeconds / 60d);
+                var playDurationSeconds = Math.Max(5, (int)Math.Ceiling(planned.Ad.VideoDurationSeconds));
+                var requestedMinutes = (int)Math.Ceiling(planned.Plays * (double)playDurationSeconds / 60d);
                 if (!_options.MinuteScheduling)
                     requestedMinutes = (int)Math.Ceiling(requestedMinutes / 60d) * 60;
                 var slotMinutes = Math.Min(remainingMinutes, requestedMinutes);
-                var estimatedPlays = Math.Min(planned.Plays, (long)slotMinutes * 60 / _options.LoopSeconds);
+                var estimatedPlays = Math.Min(planned.Plays, (long)slotMinutes * 60 / playDurationSeconds);
                 run.ShortfallPlays += planned.Plays - estimatedPlays;
                 if (estimatedPlays <= 0)
                     continue;
@@ -464,8 +441,7 @@ public sealed class DailyScheduler(
                 ad.Payment?.Status == PaymentStatus.Completed && ad.PaidAmount >= ad.ApprovalAmount &&
                 ad.ReadyForScheduling && ad.ContentId == first.ContentId && ad.ActualPlays < ad.TargetPlays &&
                 DateOnly.FromDateTime(ad.StartDate) <= first.PlayDate && DateOnly.FromDateTime(ad.EndDate) >= first.PlayDate &&
-                IsSetupReadyInTime(ad, DateOnly.FromDateTime(ad.StartDate)) &&
-                allocations.All(item => _options.TargetAreaScreenIds.TryGetValue(ad.TargetArea, out var ids) && ids.Contains(item.ScreenId, StringComparer.Ordinal));
+                IsSetupReadyInTime(ad, DateOnly.FromDateTime(ad.StartDate));
             if (!currentlyEligible)
             {
                 foreach (var allocation in allocations)
@@ -532,6 +508,8 @@ public sealed class DailyScheduler(
     {
         if (string.Equals(screen.Status, "ON", StringComparison.OrdinalIgnoreCase))
             return true;
+        if (string.Equals(screen.Status, "OFF", StringComparison.OrdinalIgnoreCase))
+            return false;
         if (string.IsNullOrWhiteSpace(screen.LastDataRecorded) ||
             !DateTime.TryParseExact(screen.LastDataRecorded, "yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out var lastSeenIst))
@@ -564,8 +542,8 @@ public sealed class DailyScheduler(
             throw new InvalidOperationException("Scheduling operating window must have the configured number of hours.");
         if (!_options.MinuteScheduling && (start.Minute != 0 || end.Minute != 0))
             throw new InvalidOperationException("Scheduling operating window must use whole hours when minute scheduling is disabled.");
-        if (string.IsNullOrWhiteSpace(_options.HouseAdContentId))
-            throw new InvalidOperationException("Scheduling:HouseAdContentId is required as the commercial inventory fallback.");
+        if (_options.MaxPlaysPerAdPerScreenPerDay <= 0)
+            throw new InvalidOperationException("Scheduling:MaxPlaysPerAdPerScreenPerDay must be greater than zero.");
         if (_options.LoopSeconds <= 0 || _options.ReservedSharePercent is < 0 or > 90)
             throw new InvalidOperationException("Scheduling loop and reserved-share settings are invalid.");
     }

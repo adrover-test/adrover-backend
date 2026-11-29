@@ -18,10 +18,11 @@ internal static class WorkerRegressionChecks
     public static async Task RunAsync()
     {
         await StaleProofUsesReportedFreshnessAndUnconfirmedDispatchIsPersisted();
-        await MissingTargetAreaMappingBlocksPaidCreative();
+        await AllAvailableScreensReceiveCappedPlansWithoutTargetMapping();
+        await MissedPlaysMoveToAvailableCabs();
         await IntelisaUploadRejectionIsClassifiedAsDefinitive();
         await ContentProcessorUsesLatestOutboxVersion();
-        Console.WriteLine("Worker regression checks passed: stale freshness, explicit screen mapping, unconfirmed schedule, Intelisa upload rejection, and content versions.");
+        Console.WriteLine("Worker regression checks passed: capped fleet planning, missed-play redistribution, stale freshness, unconfirmed schedule, Intelisa upload rejection, and content versions.");
     }
 
     private static async Task ContentProcessorUsesLatestOutboxVersion()
@@ -99,21 +100,46 @@ internal static class WorkerRegressionChecks
             "Each real campaign write must be preceded by a dry-run preview.");
     }
 
-    private static async Task MissingTargetAreaMappingBlocksPaidCreative()
+    private static async Task AllAvailableScreensReceiveCappedPlansWithoutTargetMapping()
     {
         await using var fixture = await WorkerFixture.CreateAsync();
-        var advertisement = fixture.AddCampaign(fixture.Today, targetPlays: 5, actualPlays: 0);
+        var advertisement = fixture.AddCampaign(fixture.Today, targetPlays: 1_000, actualPlays: 0);
+        advertisement.StartDate = fixture.Today.ToDateTime(TimeOnly.MinValue);
+        advertisement.EndDate = advertisement.StartDate;
+        fixture.Intelisa.ScreenStatuses = Enumerable.Range(1, 8).ToDictionary(index => $"screen-{index}", _ => "ON");
         await fixture.Db.SaveChangesAsync();
-        fixture.Intelisa.ReportLatestDay = fixture.Today.AddDays(-1);
         var scheduler = fixture.CreateScheduler(new Dictionary<string, string[]>());
         await scheduler.RunAsync(CancellationToken.None);
 
         var run = await fixture.Db.ScheduleRuns.SingleAsync(item => item.RunDate == fixture.Today);
-        Check(run.BlockedCampaigns == 1, "Campaign without an explicit target-area screen mapping must be reported blocked.");
-        Check(!await fixture.Db.AdScreenAllocations.AnyAsync(item => item.RunId == run.Id && item.AdvertisementId == advertisement.Id),
-            "Campaign creative must not be scheduled to every available screen when target mapping is missing.");
-        Check(fixture.Intelisa.ScheduleRequests.All(request => !request.ContentId.Equals(advertisement.ContentId, StringComparison.Ordinal)),
-            "No Intelisa schedule request may contain the unmapped campaign creative.");
+        var rows = await fixture.Db.AdScreenAllocations.Where(item => item.RunId == run.Id && item.AdvertisementId == advertisement.Id).ToListAsync();
+        Check(run.BlockedCampaigns == 0 && run.ShortfallPlays == 0 && run.Status == "Succeeded",
+            "An eligible starting-today ad must schedule successfully without target-area mappings.");
+        Check(rows.Count == 4 && rows.All(item => item.PlannedPlays == 250 && item.Status == "Sent"),
+            "The persisted and dispatched plan must allocate exactly 1,000 plays to four cabs at 250 each.");
+        var writes = fixture.Intelisa.RealScheduleWrites;
+        await scheduler.RunAsync(CancellationToken.None);
+        Check(fixture.Intelisa.RealScheduleWrites == writes,
+            "Rerunning today's scheduler must not duplicate existing provider writes.");
+    }
+
+    private static async Task MissedPlaysMoveToAvailableCabs()
+    {
+        await using var fixture = await WorkerFixture.CreateAsync();
+        var ad = fixture.AddCampaign(fixture.Today, targetPlays: 2_000, actualPlays: 0);
+        ad.StartDate = fixture.Today.AddDays(-1).ToDateTime(TimeOnly.MinValue);
+        ad.EndDate = fixture.Today.ToDateTime(TimeOnly.MinValue);
+        ad.Status = AdvertisementStatus.Started;
+        fixture.Intelisa.ReportLatestDay = fixture.Today.AddDays(-1);
+        fixture.Intelisa.ReportedPlays = 750;
+        fixture.Intelisa.ScreenStatuses = Enumerable.Range(1, 5).ToDictionary(index => $"screen-{index}", _ => "ON");
+        fixture.Intelisa.ScreenStatuses.Add("stopped-cab", "OFF");
+        await fixture.Db.SaveChangesAsync();
+        await fixture.CreateScheduler(new Dictionary<string, string[]>()).RunAsync(CancellationToken.None);
+        var rows = await fixture.Db.AdScreenAllocations.Where(item => item.AdvertisementId == ad.Id).ToListAsync();
+        Check(ad.ActualPlays == 750 && rows.Count == 5 && rows.All(item => item.PlannedPlays == 250 && item.Status == "Sent"),
+            "Confirmed missed delivery must produce a 1,250-play catch-up plan across five available cabs.");
+        Check(rows.All(item => item.ScreenId != "stopped-cab"), "Stopped cabs must not receive schedules even if seen yesterday.");
     }
 
     private static async Task IntelisaUploadRejectionIsClassifiedAsDefinitive()
@@ -241,6 +267,7 @@ internal static class WorkerRegressionChecks
                 OperatingWindowEndTime = "18:00",
                 LoopSeconds = 180,
                 ReservedSharePercent = 0,
+                MinuteScheduling = true,
                 HouseAdContentId = "house-creative",
                 TargetAreaScreenIds = new Dictionary<string, string[]>(targetMappings, StringComparer.OrdinalIgnoreCase)
             };
@@ -287,6 +314,8 @@ internal static class WorkerRegressionChecks
         public int UploadRequests { get; private set; }
         public int RealScheduleWrites { get; private set; }
         public int ScheduleDryRuns { get; private set; }
+        public int ReportedPlays { get; set; }
+        public Dictionary<string, string> ScreenStatuses { get; set; } = new() { ["screen-1"] = "ON" };
         public List<(string ContentId, bool DryRun)> ScheduleRequests { get; } = [];
 
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
@@ -297,10 +326,12 @@ internal static class WorkerRegressionChecks
             if (request.Headers.GetValues("auth-token").SingleOrDefault() != "fake-token")
                 return Json(HttpStatusCode.Unauthorized, new { message = "missing auth" });
             if (path == "/api/v1/screens")
-                return Json(HttpStatusCode.OK, new[]
+                return Json(HttpStatusCode.OK, ScreenStatuses.Select(item => new
                 {
-                    new { screenID = "screen-1", screenName = "Test screen", spotCode = "Test Area", status = "ON", lastDataRecorded = "2026-11-24 08:00", tags = Array.Empty<string>() }
-                });
+                    screenID = item.Key, screenName = item.Key, spotCode = "Test Area", status = item.Value,
+                    lastDataRecorded = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow.AddHours(-12), TimeZoneInfo.FindSystemTimeZoneById("Asia/Kolkata")).ToString("yyyy-MM-dd HH:mm"),
+                    tags = Array.Empty<string>()
+                }).ToArray());
             if (path == "/api/v1/reports/creative-detail")
             {
                 var body = await request.Content!.ReadFromJsonAsync<JsonElement>(JsonOptions, cancellationToken);
@@ -309,10 +340,10 @@ internal static class WorkerRegressionChecks
                 var dates = Enumerable.Range(0, end.DayNumber - start.DayNumber + 1)
                     .Select(offset => start.AddDays(offset).ToString("yyyy-MM-dd"))
                     .ToArray();
-                var perDay = dates.Select(date => new { date, plays = 0, minutes = 0m }).ToArray();
+                var perDay = dates.Select(date => new { date, plays = date == ReportLatestDay.ToString("yyyy-MM-dd") ? ReportedPlays : 0, minutes = 0m }).ToArray();
                 return Json(HttpStatusCode.OK, new
                 {
-                    totals = new { plays = 0, minutes = 0m },
+                    totals = new { plays = ReportedPlays, minutes = 0m },
                     per_day = perDay,
                     dates,
                     screens = Array.Empty<object>(),

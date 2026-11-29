@@ -16,6 +16,7 @@ public sealed class ServiceBusOptions
 
 public sealed class SchedulingOptions
 {
+    public int MaxPlaysPerAdPerScreenPerDay { get; set; } = 250;
     public int OperatingHoursPerDay { get; set; } = 10;
     public string OperatingWindowStartTime { get; set; } = "08:00";
     public string OperatingWindowEndTime { get; set; } = "18:00";
@@ -23,6 +24,6 @@ public sealed class SchedulingOptions
     public int ReservedSharePercent { get; set; } = 20;
     public string[] ReservedContentIds { get; set; } = [];
     public string? HouseAdContentId { get; set; }
-    public bool MinuteScheduling { get; set; }
+    public bool MinuteScheduling { get; set; } = true;
     public Dictionary<string, string[]> TargetAreaScreenIds { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }

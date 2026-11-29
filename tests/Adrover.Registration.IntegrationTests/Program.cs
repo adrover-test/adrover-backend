@@ -18,8 +18,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 RunDailyPlayAllocatorChecks();
+RunCappedDailyPlayAllocatorChecks();
 RunCampaignSetupChecks();
 await WorkerRegressionChecks.RunAsync();
+if (args.Contains("--scheduler-only", StringComparer.Ordinal))
+    return;
 
 var databaseName = $"Adrover_RegistrationTests_{Guid.NewGuid():N}";
 var builder = WebApplication.CreateBuilder(args);
@@ -423,6 +426,53 @@ static void RunDailyPlayAllocatorChecks()
           durationWeighted.ScreenAllocations.Sum(item => item.PlannedPlays *
               (item.AdvertisementId == durationWeighted.Campaigns[0].AdvertisementId ? 10 : 20)) <= 150,
         $"Different creative durations must share capacity by playback time. Campaigns: {string.Join(",", durationWeighted.Campaigns.Select(item => $"{item.DailyTarget}/{item.ScheduledPlays}"))}; allocations: {string.Join(",", durationWeighted.ScreenAllocations.Select(item => $"{item.PlannedPlays}"))}; house seconds: {durationWeighted.HouseAdAllocations.Sum(item => item.AvailableSeconds)}.");
+}
+
+static void RunCappedDailyPlayAllocatorChecks()
+{
+    var today = new DateOnly(2026, 11, 29);
+    var adId = Guid.NewGuid();
+    var screens = Enumerable.Range(1, 20)
+        .Select(index => new ScreenCommercialCapacity($"cab-{index:D2}", 28_800)).ToArray();
+    var demand = new CampaignPlayDemand(adId, today, today.AddDays(1), 2_000, 0, 15);
+    var plan = DailyPlayAllocator.Allocate(today, [demand], screens, 250, catchUpMissedPlays: true);
+    Check(plan.ScreenAllocations.Count == 4 && plan.ScreenAllocations.All(item => item.PlannedPlays == 250),
+        "1,000 plays must use exactly four cabs at 250 plays each, not all available screens.");
+    Check(plan.Campaigns.Single().ScheduledPlays == 1_000 && plan.Campaigns.Single().Shortfall == 0,
+        "The complete first-day target must be allocated without a shortfall.");
+
+    var changedCap = DailyPlayAllocator.Allocate(today, [demand], screens, 100, catchUpMissedPlays: true);
+    Check(changedCap.ScreenAllocations.Count == 10 && changedCap.ScreenAllocations.All(item => item.PlannedPlays == 100),
+        "Changing the configured cap to 100 must require ten cabs for 1,000 plays.");
+    var uneven = DailyPlayAllocator.Allocate(today, [demand with { TotalContractedPlays = 2_002 }], screens, 250, true);
+    Check(uneven.ScreenAllocations.Count == 5 && uneven.ScreenAllocations.Sum(item => item.PlannedPlays) == 1_001 &&
+          uneven.ScreenAllocations.Max(item => item.PlannedPlays) - uneven.ScreenAllocations.Min(item => item.PlannedPlays) == 1,
+        "Non-divisible targets must use ceiling(target/cap) cabs and differ by at most one play.");
+    var catchUp = DailyPlayAllocator.Allocate(today.AddDays(1), [demand with { CompletedPlays = 750 }], screens, 250, true);
+    Check(catchUp.Campaigns.Single().DailyTarget == 1_250 && catchUp.ScreenAllocations.Count == 5 &&
+          catchUp.ScreenAllocations.All(item => item.PlannedPlays == 250),
+        "Yesterday's 250 missed plays must be added to today's 1,000-play demand and redistributed across five cabs.");
+    var constrained = DailyPlayAllocator.Allocate(today.AddDays(1), [demand with { CompletedPlays = 750 }], screens.Take(3), 250, true);
+    Check(constrained.Campaigns.Single().ScheduledPlays == 750 && constrained.Campaigns.Single().Shortfall == 500 &&
+          constrained.ScreenAllocations.All(item => item.PlannedPlays == 250),
+        "Insufficient cabs must create an explicit shortfall rather than exceed the cap during either allocation pass.");
+    var shared = DailyPlayAllocator.Allocate(today,
+        [demand, demand with { AdvertisementId = Guid.NewGuid() }], screens.Take(4), 250, true);
+    Check(shared.Campaigns.All(item => item.ScheduledPlays == 1_000) && shared.ScreenAllocations.Count == 8,
+        "The cap applies per advertisement per cab, not to the combined plays of every advertisement on a cab.");
+    var fulfilled = DailyPlayAllocator.Allocate(today, [demand with { CompletedPlays = 2_000 }], screens, 250, true);
+    var future = DailyPlayAllocator.Allocate(today.AddDays(-1), [demand], screens, 250, true);
+    var expired = DailyPlayAllocator.Allocate(today.AddDays(2), [demand], screens, 250, true);
+    Check(fulfilled.ScreenAllocations.Count == 0 && future.ScreenAllocations.Count == 0 && expired.ScreenAllocations.Count == 0,
+        "Fulfilled, future, and expired campaigns must not receive capped allocations.");
+    try
+    {
+        DailyPlayAllocator.Allocate(today, [demand], screens, 0, true);
+        throw new InvalidOperationException("A zero cap must be rejected.");
+    }
+    catch (ArgumentOutOfRangeException)
+    {
+    }
 }
 
 static void RunCampaignSetupChecks()

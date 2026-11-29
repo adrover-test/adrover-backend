@@ -56,10 +56,14 @@ public static class DailyPlayAllocator
     public static DailyPlayAllocationPlan Allocate(
         DateOnly today,
         IEnumerable<CampaignPlayDemand> campaigns,
-        IEnumerable<ScreenCommercialCapacity> screens)
+        IEnumerable<ScreenCommercialCapacity> screens,
+        int? maxPlaysPerAdPerScreen = null,
+        bool catchUpMissedPlays = false)
     {
         ArgumentNullException.ThrowIfNull(campaigns);
         ArgumentNullException.ThrowIfNull(screens);
+        if (maxPlaysPerAdPerScreen is <= 0)
+            throw new ArgumentOutOfRangeException(nameof(maxPlaysPerAdPerScreen));
 
         var campaignList = campaigns.ToList();
         var screenList = screens.ToList();
@@ -67,7 +71,7 @@ public static class DailyPlayAllocator
 
         var capacities = screenList.ToDictionary(screen => screen.ScreenId, screen => screen.AvailableSeconds, StringComparer.Ordinal);
         var activeDemands = campaignList
-            .Select(campaign => new DemandTarget(campaign, GetDailyTarget(today, campaign)))
+            .Select(campaign => new DemandTarget(campaign, GetDailyTarget(today, campaign, catchUpMissedPlays)))
             .ToList();
 
         var totalCapacity = capacities.Values.Aggregate(0L, (total, capacity) => checked(total + capacity));
@@ -83,7 +87,7 @@ public static class DailyPlayAllocator
         {
             var target = allocatedTargets[demand.Campaign.AdvertisementId];
             var placed = DistributeAcrossScreens(demand.Campaign.AdvertisementId, target,
-                demand.Campaign.PlayDurationSeconds, capacities, screenAllocations);
+                demand.Campaign.PlayDurationSeconds, capacities, screenAllocations, maxPlaysPerAdPerScreen);
             scheduledByCampaign[demand.Campaign.AdvertisementId] = placed;
         }
 
@@ -91,7 +95,7 @@ public static class DailyPlayAllocator
         {
             var shortfall = demand.Target - scheduledByCampaign[demand.Campaign.AdvertisementId];
             var placed = DistributeAcrossScreens(demand.Campaign.AdvertisementId, shortfall,
-                demand.Campaign.PlayDurationSeconds, capacities, screenAllocations);
+                demand.Campaign.PlayDurationSeconds, capacities, screenAllocations, maxPlaysPerAdPerScreen);
             scheduledByCampaign[demand.Campaign.AdvertisementId] += placed;
         }
 
@@ -121,7 +125,7 @@ public static class DailyPlayAllocator
         return new DailyPlayAllocationPlan(today, campaignResults, combinedAllocations, houseAdAllocations);
     }
 
-    private static long GetDailyTarget(DateOnly today, CampaignPlayDemand campaign)
+    private static long GetDailyTarget(DateOnly today, CampaignPlayDemand campaign, bool catchUpMissedPlays)
     {
         if (today < campaign.StartDate || today > campaign.EndDate)
             return 0;
@@ -129,6 +133,14 @@ public static class DailyPlayAllocator
         var remainingPlays = Math.Max(0, campaign.TotalContractedPlays - Math.Min(campaign.CompletedPlays, campaign.TotalContractedPlays));
         if (remainingPlays == 0)
             return 0;
+
+        if (catchUpMissedPlays)
+        {
+            var totalDays = campaign.EndDate.DayNumber - campaign.StartDate.DayNumber + 1;
+            var elapsedDays = today.DayNumber - campaign.StartDate.DayNumber + 1;
+            var expectedThroughToday = (long)(((BigInteger)campaign.TotalContractedPlays * elapsedDays + totalDays - 1) / totalDays);
+            return Math.Min(remainingPlays, Math.Max(0, expectedThroughToday - campaign.CompletedPlays));
+        }
 
         var firstRemainingDay = today > campaign.StartDate ? today : campaign.StartDate;
         var remainingDays = campaign.EndDate.DayNumber - firstRemainingDay.DayNumber + 1;
@@ -179,8 +191,12 @@ public static class DailyPlayAllocator
         long plays,
         int playDurationSeconds,
         IDictionary<string, long> remainingCapacity,
-        ICollection<ScreenCampaignAllocation> allocations)
+        ICollection<ScreenCampaignAllocation> allocations,
+        int? maxPlaysPerAdPerScreen)
     {
+        if (maxPlaysPerAdPerScreen.HasValue)
+            return DistributeCapped(advertisementId, plays, playDurationSeconds, remainingCapacity, allocations, maxPlaysPerAdPerScreen.Value);
+
         var availableScreens = remainingCapacity
             .Where(pair => pair.Value >= playDurationSeconds)
             .Select(pair => new { pair.Key, Capacity = pair.Value / playDurationSeconds })
@@ -217,6 +233,64 @@ public static class DailyPlayAllocator
             remainingCapacity[portion.Key] -= checked(count * playDurationSeconds);
         }
 
+        return planned;
+    }
+
+    private static long DistributeCapped(
+        Guid advertisementId,
+        long plays,
+        int playDurationSeconds,
+        IDictionary<string, long> remainingCapacity,
+        ICollection<ScreenCampaignAllocation> allocations,
+        int cap)
+    {
+        if (plays == 0)
+            return 0;
+
+        var alreadyAllocated = allocations.Where(item => item.AdvertisementId == advertisementId)
+            .GroupBy(item => item.ScreenId)
+            .ToDictionary(group => group.Key, group => group.Sum(item => item.PlannedPlays), StringComparer.Ordinal);
+        var candidates = remainingCapacity
+            .Select(pair => new
+            {
+                ScreenId = pair.Key,
+                Capacity = Math.Min(pair.Value / playDurationSeconds, cap - alreadyAllocated.GetValueOrDefault(pair.Key)),
+                RemainingSeconds = pair.Value
+            })
+            .Where(item => item.Capacity > 0)
+            .OrderByDescending(item => item.Capacity)
+            .ThenByDescending(item => item.RemainingSeconds)
+            .ThenBy(item => item.ScreenId, StringComparer.Ordinal)
+            .ToArray();
+        var selected = new Dictionary<string, long>(StringComparer.Ordinal);
+        var selectedCapacity = 0L;
+        foreach (var candidate in candidates)
+        {
+            selected.Add(candidate.ScreenId, candidate.Capacity);
+            selectedCapacity = checked(selectedCapacity + candidate.Capacity);
+            if (selectedCapacity >= plays)
+                break;
+        }
+
+        var remaining = Math.Min(plays, selectedCapacity);
+        var planned = remaining;
+        while (remaining > 0)
+        {
+            var share = remaining / selected.Count;
+            var extras = remaining % selected.Count;
+            foreach (var screenId in selected.Keys.ToArray())
+            {
+                var count = Math.Min(selected[screenId], share + (extras-- > 0 ? 1 : 0));
+                if (count == 0)
+                    continue;
+                allocations.Add(new ScreenCampaignAllocation(advertisementId, screenId, count));
+                remainingCapacity[screenId] -= checked(count * playDurationSeconds);
+                remaining -= count;
+                selected[screenId] -= count;
+                if (selected[screenId] == 0)
+                    selected.Remove(screenId);
+            }
+        }
         return planned;
     }
 
