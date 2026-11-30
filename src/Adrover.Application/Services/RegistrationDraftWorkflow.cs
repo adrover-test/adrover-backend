@@ -24,6 +24,8 @@ public static class RegistrationDraftWorkflow
             !DateTime.TryParseExact(progress.StartDate, "yyyy-MM-dd", CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out var start) || start.Year < 2000 || start.Year > 9990 || !progress.Consent)
             throw new BusinessLogicException("Complete a valid plan, start date and consent before checkout.");
+        if (dailyPlays % 1000 != 0)
+            throw new Adrover.Application.Exceptions.ValidationException("Plays per day must be in multiples of 1,000.");
         ad.StartDate = start;
         ad.EndDate = start.AddDays(days - 1);
         ad.TargetPlays = (long)days * dailyPlays;

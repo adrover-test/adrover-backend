@@ -19,6 +19,10 @@ using Adrover.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
+await InquiryRegressionChecks.RunAsync();
+if (args.Contains("--inquiry-only", StringComparer.Ordinal))
+    return;
+
 RunDailyPlayAllocatorChecks();
 RunCappedDailyPlayAllocatorChecks();
 RunCampaignSetupChecks();
@@ -181,9 +185,15 @@ try
     await Login(resumed, "owner@example.test");
     var restored = await Draft(resumed, id);
     Check(restored.HasVideo && restored.HasBanner && restored.Progress.Days == "21" && restored.Progress.Step == "payment", "Fresh session must restore plan, step and uploaded assets");
+    var invalidOrder = await resumed.PostAsJsonAsync("/api/Payments/create-order", new { advertisementId = id, amount = 15750 });
+    await ExpectStatus(invalidOrder, HttpStatusCode.BadRequest);
+    Check((await invalidOrder.Content.ReadAsStringAsync()).Contains("multiples of 1,000"), "The checkout response must explain the daily-play increment");
+    Check(gateway.OrderCount == 0, "A non-multiple must not create an order");
+    progress.DailyPlays = "2000";
+    await ExpectStatus(await resumed.PutAsJsonAsync($"/api/Advertisements/drafts/{id}", progress), HttpStatusCode.OK);
     await ExpectStatus(await resumed.PostAsJsonAsync("/api/Payments/create-order", new { advertisementId = id, amount = 1 }), HttpStatusCode.BadRequest);
     Check(gateway.OrderCount == 0, "Incorrect amount must not create an order");
-    var orders = await Task.WhenAll(Enumerable.Range(0, 3).Select(_ => resumed.PostAsJsonAsync("/api/Payments/create-order", new { advertisementId = id, amount = 15750 })));
+    var orders = await Task.WhenAll(Enumerable.Range(0, 3).Select(_ => resumed.PostAsJsonAsync("/api/Payments/create-order", new { advertisementId = id, amount = 12600 })));
     var orderBodies = await Task.WhenAll(orders.Select(Data<JsonElement>));
     var paymentRecordId = orderBodies[0].GetProperty("id").GetGuid();
     await using (var scope = app.Services.CreateAsyncScope())
@@ -194,17 +204,17 @@ try
     }
     Check(paymentRecordId != Guid.Empty && gateway.OrderCount == 1 && orderBodies.All(o =>
         o.GetProperty("orderId").GetString() == "order_test_1" && o.GetProperty("id").GetGuid() == paymentRecordId &&
-        o.GetProperty("amountInPaise").GetInt32() == 1575000), "Concurrent checkout must reuse one order with consistent internal ID and paise amount");
+        o.GetProperty("amountInPaise").GetInt32() == 1260000), "Concurrent checkout must reuse one order with consistent internal ID and paise amount");
     await ExpectStatus(await resumed.PutAsJsonAsync($"/api/Advertisements/drafts/{id}", progress), HttpStatusCode.UnprocessableEntity);
     await ExpectStatus(await Upload(resumed, id, "video", "replacement.mp4"), HttpStatusCode.BadRequest);
     await ExpectStatus(await resumed.PostAsJsonAsync("/api/Payments/verify", new { orderId = "order_test_1", paymentId = "pay_test", signature = "invalid" }), HttpStatusCode.BadRequest);
     const string statusUrl = "/api/Payments/orders/order_test_1/status";
     await ExpectStatus(await anonymous.GetAsync(statusUrl), HttpStatusCode.Forbidden);
     await ExpectStatus(await anonymous.GetAsync($"/api/Payments/{paymentRecordId}"), HttpStatusCode.Forbidden);
-    gateway.Payments["order_test_1"] = new RazorpayPaymentDetails("pay_test", "order_test_1", 1575000, "INR", "failed", "upi", null, null);
+    gateway.Payments["order_test_1"] = new RazorpayPaymentDetails("pay_test", "order_test_1", 1260000, "INR", "failed", "upi", null, null);
     var failed = await Data<JsonElement>(await resumed.GetAsync(statusUrl));
     Check(failed.GetProperty("status").GetString() == "Failed", "The status endpoint must report failed attempts");
-    var retry = await Data<JsonElement>(await resumed.PostAsJsonAsync("/api/Payments/create-order", new { advertisementId = id, amount = 15750 }));
+    var retry = await Data<JsonElement>(await resumed.PostAsJsonAsync("/api/Payments/create-order", new { advertisementId = id, amount = 12600 }));
     Check(retry.GetProperty("status").GetString() == "Pending" && gateway.OrderCount == 1, "Retry must reopen the same order after a failed attempt");
     gateway.Payments["order_test_1"] = gateway.Payments["order_test_1"] with { Status = "authorized" };
     var statusChecks = await Task.WhenAll(resumed.GetAsync(statusUrl), resumed.GetAsync(statusUrl));
@@ -212,14 +222,14 @@ try
     Check(completed.All(p => p.GetProperty("status").GetString() == "Completed") && gateway.OrderCount == 1 && gateway.CaptureCount == 1,
         "Concurrent recovery must capture the authorized payment exactly once and reuse the order");
     restored = await Draft(resumed, id);
-    Check(restored.PaidAmount == 15750 && restored.Status == "PendingApproval", "Verified payment must persist and submit draft for review");
+    Check(restored.PaidAmount == 12600 && restored.Status == "PendingApproval", "Verified payment must persist and submit draft for review");
     await ExpectStatus(await resumed.PostAsJsonAsync("/api/Payments/verify", new { orderId = "order_test_1", paymentId = "pay_test", signature = "valid" }), HttpStatusCode.OK);
     await ExpectStatus(await resumed.PostAsJsonAsync("/api/Payments/verify", new { orderId = "order_test_1", paymentId = "pay_test", signature = "invalid" }), HttpStatusCode.BadRequest);
-    var webhook = new { @event = "payment.authorized", payload = new { payment = new { entity = new { id = "pay_test", order_id = "order_test_1", amount = 1575000, currency = "INR", method = "upi" } } } };
+    var webhook = new { @event = "payment.authorized", payload = new { payment = new { entity = new { id = "pay_test", order_id = "order_test_1", amount = 1260000, currency = "INR", method = "upi" } } } };
     using var webhookRequest = new HttpRequestMessage(HttpMethod.Post, "/api/Payments/webhook") { Content = JsonContent.Create(webhook) };
     webhookRequest.Headers.Add("X-Razorpay-Signature", "valid");
     await ExpectStatus(await client.SendAsync(webhookRequest), HttpStatusCode.OK);
-    Check((await Draft(resumed, id)).PaidAmount == 15750, "Late webhook must not downgrade completed payment");
+    Check((await Draft(resumed, id)).PaidAmount == 12600, "Late webhook must not downgrade completed payment");
     await using (var scope = app.Services.CreateAsyncScope())
     {
         var db = scope.ServiceProvider.GetRequiredService<AdRoverDbContext>();
@@ -284,7 +294,7 @@ try
     var history = await Data<JsonElement>(await resumed.GetAsync("/api/Payments/history?pageNumber=1&pageSize=1"));
     var paidItem = history.GetProperty("items")[0];
     Check(history.GetProperty("total").GetInt32() == 1 && history.GetProperty("items").GetArrayLength() == 1 &&
-        paidItem.GetProperty("advertisementId").GetGuid() == id && paidItem.GetProperty("amount").GetDecimal() == 15750 &&
+        paidItem.GetProperty("advertisementId").GetGuid() == id && paidItem.GetProperty("amount").GetDecimal() == 12600 &&
         paidItem.GetProperty("status").GetString() == "Completed", "Billing must return the client's persisted captured payment");
     var nextPayments = await Data<JsonElement>(await resumed.GetAsync("/api/Payments/history?pageNumber=2&pageSize=1"));
     Check(nextPayments.GetProperty("total").GetInt32() == 1 && nextPayments.GetProperty("items").GetArrayLength() == 0, "Billing must paginate without inventing extra payments");

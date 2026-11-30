@@ -1,0 +1,931 @@
+2026-11-30 15:48:24.460 +05:30 [INF] Starting Adrover.Api
+2026-11-30 15:48:24.814 +05:30 [INF] User profile is available. Using 'C:\Users\akila\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-30 15:48:26.421 +05:30 [INF] Now listening on: https://localhost:7100
+2026-11-30 15:48:26.433 +05:30 [INF] Now listening on: http://localhost:5026
+2026-11-30 15:48:26.738 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-30 15:48:26.753 +05:30 [INF] Hosting environment: Development
+2026-11-30 15:48:26.765 +05:30 [INF] Content root path: C:\Users\akila\source\repos\adrover-backend\src\Adrover.Api
+2026-11-30 15:51:07.331 +05:30 [INF] Starting Adrover.Api
+2026-11-30 15:51:07.507 +05:30 [INF] User profile is available. Using 'C:\Users\akila\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-30 15:51:08.006 +05:30 [INF] Now listening on: https://localhost:7100
+2026-11-30 15:51:08.008 +05:30 [INF] Now listening on: http://localhost:5026
+2026-11-30 15:51:08.127 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-30 15:51:08.130 +05:30 [INF] Hosting environment: Development
+2026-11-30 15:51:08.132 +05:30 [INF] Content root path: C:\Users\akila\source\repos\adrover-backend\src\Adrover.Api
+2026-11-30 15:51:37.489 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/register - null null
+2026-11-30 15:51:37.580 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:51:37.612 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/register - 204 null null 176.7687ms
+2026-11-30 15:51:37.633 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7100/api/v1/auth/register - application/json 338
+2026-11-30 15:51:37.666 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:51:37.874 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:51:38.155 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AuthController.Register (Adrover.Api)'
+2026-11-30 15:51:38.283 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Adrover.Application.DTOs.ApiResponse`1[Adrover.Application.DTOs.Auth.UserDto]]] Register(Adrover.Application.DTOs.Auth.RegisterRequest) on controller Adrover.Api.Controllers.AuthController (Adrover.Api).
+2026-11-30 15:51:42.760 +05:30 [WRN] The property 'Payment.Metadata' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2026-11-30 15:51:42.980 +05:30 [WRN] No store type was specified for the decimal property 'Minutes' on entity type 'AdDailyDelivery'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:42.986 +05:30 [WRN] No store type was specified for the decimal property 'ApprovalAmount' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:42.992 +05:30 [WRN] No store type was specified for the decimal property 'PaidAmount' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:42.997 +05:30 [WRN] No store type was specified for the decimal property 'VideoDurationSeconds' on entity type 'Advertisement'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:43.002 +05:30 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'Payment'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:43.008 +05:30 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:43.013 +05:30 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:43.018 +05:30 [WRN] No store type was specified for the decimal property 'BalanceAfter' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:43.025 +05:30 [WRN] No store type was specified for the decimal property 'BalanceBefore' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-11-30 15:51:49.256 +05:30 [ERR] An error occurred using the connection to database 'adrover' on server 'tcp:nonprod-adrover.database.windows.net,1433'.
+2026-11-30 15:51:49.417 +05:30 [ERR] An exception occurred while iterating over the results of a query for context type 'Adrover.Data.Context.AdRoverDbContext'.
+Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open server 'nonprod-adrover' requested by the login. Client with IP address '103.120.51.55' is not allowed to access the server.  To enable access, use the Azure Management Portal or run sp_set_firewall_rule on the master database to create a firewall rule for this IP address or address range.  It may take up to five minutes for this change to take effect.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:41de602f-fbeb-4d31-b01d-4b7f3474d269
+Error Number:40615,State:1,Class:14
+Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open server 'nonprod-adrover' requested by the login. Client with IP address '103.120.51.55' is not allowed to access the server.  To enable access, use the Azure Management Portal or run sp_set_firewall_rule on the master database to create a firewall rule for this IP address or address range.  It may take up to five minutes for this change to take effect.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+ClientConnectionId:41de602f-fbeb-4d31-b01d-4b7f3474d269
+Error Number:40615,State:1,Class:14
+2026-11-30 15:52:58.352 +05:30 [INF] Executed action Adrover.Api.Controllers.AuthController.Register (Adrover.Api) in 80038.8234ms
+2026-11-30 15:52:58.362 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AuthController.Register (Adrover.Api)'
+2026-11-30 15:52:58.457 +05:30 [ERR] An unhandled exception occurred
+Microsoft.Data.SqlClient.SqlException (0x80131904): Cannot open server 'nonprod-adrover' requested by the login. Client with IP address '103.120.51.55' is not allowed to access the server.  To enable access, use the Azure Management Portal or run sp_set_firewall_rule on the master database to create a firewall rule for this IP address or address range.  It may take up to five minutes for this change to take effect.
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at Microsoft.Data.SqlClient.TdsParser.Run(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.CompleteLogin(Boolean enlistOK)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalCommand.ExecuteReaderAsync(RelationalCommandParameterObject parameterObject, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.InitializeReaderAsync(AsyncEnumerator enumerator, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.Internal.SingleQueryingEnumerable`1.AsyncEnumerator.MoveNextAsync()
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Query.ShapedQueryCompilingExpressionVisitor.SingleOrDefaultAsync[TSource](IAsyncEnumerable`1 asyncEnumerable, CancellationToken cancellationToken)
+   at Adrover.Data.Repositories.UserRepository.GetByEmailAsync(String email) in C:\Users\akila\source\repos\adrover-backend\src\Adrover.Data\Repositories\SpecificRepositories.cs:line 27
+   at Adrover.Api.Controllers.AuthController.Register(RegisterRequest request) in C:\Users\akila\source\repos\adrover-backend\src\Adrover.Api\Controllers\AuthController.cs:line 57
+   at lambda_method13(Closure, Object)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.AwaitableObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeActionMethodAsync>g__Awaited|12_0(ControllerActionInvoker invoker, ValueTask`1 actionResultValueTask)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeNextActionFilterAsync>g__Awaited|10_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.<InvokeInnerFilterAsync>g__Awaited|13_0(ControllerActionInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Logged|17_1(ResourceInvoker invoker)
+   at Microsoft.AspNetCore.Routing.EndpointMiddleware.<Invoke>g__AwaitRequestTask|7_0(Endpoint endpoint, Task requestTask, ILogger logger)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Adrover.Api.Middleware.ExceptionHandlingMiddleware.InvokeAsync(HttpContext context) in C:\Users\akila\source\repos\adrover-backend\src\Adrover.Api\Middleware\ExceptionHandlingMiddleware.cs:line 26
+ClientConnectionId:41de602f-fbeb-4d31-b01d-4b7f3474d269
+Error Number:40615,State:1,Class:14
+2026-11-30 15:52:58.679 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7100/api/v1/auth/register - 500 null application/json; charset=utf-8 81046.9702ms
+2026-11-30 15:53:02.263 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/register - null null
+2026-11-30 15:53:02.279 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:02.283 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/register - 204 null null 19.7812ms
+2026-11-30 15:53:02.291 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7100/api/v1/auth/register - application/json 338
+2026-11-30 15:53:02.308 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:02.325 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:02.333 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AuthController.Register (Adrover.Api)'
+2026-11-30 15:53:02.339 +05:30 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Adrover.Application.DTOs.ApiResponse`1[Adrover.Application.DTOs.Auth.UserDto]]] Register(Adrover.Application.DTOs.Auth.RegisterRequest) on controller Adrover.Api.Controllers.AuthController (Adrover.Api).
+2026-11-30 15:53:04.685 +05:30 [INF] Executed DbCommand (452ms) [Parameters=[@email='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[CreatedAt], [s].[Email], [s].[FullName], [s].[IsActive], [s].[IsEmailVerified], [s].[IsPhoneVerified], [s].[LastLoginAt], [s].[PasswordHash], [s].[Phone], [s].[ProfileImageUrl], [s].[Role], [s].[UpdatedAt], [s].[Id0], [s].[Balance], [s].[CreatedAt0], [s].[Currency], [s].[LastUpdated], [s].[UserId], [r].[Id], [r].[CreatedAt], [r].[ExpiresAt], [r].[RevokedAt], [r].[Token], [r].[UserId]
+FROM (
+    SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FullName], [u].[IsActive], [u].[IsEmailVerified], [u].[IsPhoneVerified], [u].[LastLoginAt], [u].[PasswordHash], [u].[Phone], [u].[ProfileImageUrl], [u].[Role], [u].[UpdatedAt], [w].[Id] AS [Id0], [w].[Balance], [w].[CreatedAt] AS [CreatedAt0], [w].[Currency], [w].[LastUpdated], [w].[UserId]
+    FROM [Users] AS [u]
+    LEFT JOIN [Wallets] AS [w] ON [u].[Id] = [w].[UserId]
+    WHERE [u].[Email] = @email
+) AS [s]
+LEFT JOIN [RefreshTokens] AS [r] ON [s].[Id] = [r].[UserId]
+ORDER BY [s].[Id], [s].[Id0]
+2026-11-30 15:53:05.167 +05:30 [INF] Executed DbCommand (250ms) [Parameters=[@phone='?' (Size = 20)], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[CreatedAt], [s].[Email], [s].[FullName], [s].[IsActive], [s].[IsEmailVerified], [s].[IsPhoneVerified], [s].[LastLoginAt], [s].[PasswordHash], [s].[Phone], [s].[ProfileImageUrl], [s].[Role], [s].[UpdatedAt], [s].[Id0], [s].[Balance], [s].[CreatedAt0], [s].[Currency], [s].[LastUpdated], [s].[UserId], [r].[Id], [r].[CreatedAt], [r].[ExpiresAt], [r].[RevokedAt], [r].[Token], [r].[UserId]
+FROM (
+    SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FullName], [u].[IsActive], [u].[IsEmailVerified], [u].[IsPhoneVerified], [u].[LastLoginAt], [u].[PasswordHash], [u].[Phone], [u].[ProfileImageUrl], [u].[Role], [u].[UpdatedAt], [w].[Id] AS [Id0], [w].[Balance], [w].[CreatedAt] AS [CreatedAt0], [w].[Currency], [w].[LastUpdated], [w].[UserId]
+    FROM [Users] AS [u]
+    LEFT JOIN [Wallets] AS [w] ON [u].[Id] = [w].[UserId]
+    WHERE [u].[Phone] = @phone
+) AS [s]
+LEFT JOIN [RefreshTokens] AS [r] ON [s].[Id] = [r].[UserId]
+ORDER BY [s].[Id], [s].[Id0]
+2026-11-30 15:53:08.530 +05:30 [INF] Executed DbCommand (279ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (Size = 255), @p3='?' (Size = 255), @p4='?' (DbType = Boolean), @p5='?' (DbType = Boolean), @p6='?' (DbType = Boolean), @p7='?' (DbType = DateTime2), @p8='?' (Size = 4000), @p9='?' (Size = 20), @p10='?' (Size = 500), @p11='?' (DbType = Int32), @p12='?' (DbType = DateTime2), @p13='?' (DbType = Guid), @p14='?' (DbType = Int64), @p15='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p16='?' (DbType = DateTime2), @p17='?' (Size = 255), @p18='?' (DbType = Int32), @p19='?' (Size = 255), @p20='?' (DbType = Guid), @p21='?' (DbType = Int32), @p22='?' (Size = 1000), @p23='?' (Size = 100), @p24='?' (Size = 32), @p25='?' (DbType = DateTime2), @p26='?' (Size = 4000), @p27='?' (DbType = DateTime2), @p28='?' (DbType = Date), @p29='?' (DbType = DateTime2), @p30='?' (Size = 500), @p31='?' (DbType = Date), @p32='?' (Size = 255), @p33='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p34='?' (DbType = Guid), @p35='?' (DbType = DateTime2), @p36='?' (Size = 4000), @p37='?' (DbType = DateTime2), @p38='?' (Size = 1000), @p39='?' (DbType = DateTime2), @p40='?' (DbType = Int32), @p41='?' (DbType = DateTime2), @p42='?' (Size = 500), @p43='?' (DbType = Int64), @p44='?' (DbType = DateTime2), @p45='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p46='?' (Size = 500)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [Users] ([Id], [CreatedAt], [Email], [FullName], [IsActive], [IsEmailVerified], [IsPhoneVerified], [LastLoginAt], [PasswordHash], [Phone], [ProfileImageUrl], [Role], [UpdatedAt])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12);
+INSERT INTO [Advertisements] ([Id], [ActualPlays], [ApprovalAmount], [ApprovedAt], [ApprovedBy], [AssignedCabs], [Brand], [ClientId], [ContentAssetVersion], [ContentError], [ContentId], [ContentState], [ContentSubmittedAtUtc], [Description], [EndDate], [FirstPlaybackDate], [FirstPlayedAt], [ImageUrl], [LastReportedDay], [Name], [PaidAmount], [PaymentId], [ReadyForSchedulingAtUtc], [RegistrationProgress], [RejectedAt], [RejectionReason], [StartDate], [Status], [SubmittedAt], [TargetArea], [TargetPlays], [UpdatedAt], [VideoDurationSeconds], [VideoUrl])
+OUTPUT INSERTED.[ReadyForScheduling]
+VALUES (@p13, @p14, @p15, @p16, @p17, @p18, @p19, @p20, @p21, @p22, @p23, @p24, @p25, @p26, @p27, @p28, @p29, @p30, @p31, @p32, @p33, @p34, @p35, @p36, @p37, @p38, @p39, @p40, @p41, @p42, @p43, @p44, @p45, @p46);
+2026-11-30 15:53:08.981 +05:30 [INF] User registered: ddd@gmail.com
+2026-11-30 15:53:09.019 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Auth.UserDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 15:53:09.087 +05:30 [INF] Executed action Adrover.Api.Controllers.AuthController.Register (Adrover.Api) in 6739.4776ms
+2026-11-30 15:53:09.093 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AuthController.Register (Adrover.Api)'
+2026-11-30 15:53:09.098 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7100/api/v1/auth/register - 200 null application/json; charset=utf-8 6807.657ms
+2026-11-30 15:53:09.110 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/client-login - null null
+2026-11-30 15:53:09.119 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:09.122 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/v1/auth/client-login - 204 null null 12.7804ms
+2026-11-30 15:53:09.130 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7100/api/v1/auth/client-login - application/json 47
+2026-11-30 15:53:09.143 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:09.147 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:09.163 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AuthController.ClientLogin (Adrover.Api)'
+2026-11-30 15:53:09.197 +05:30 [INF] Route matched with {action = "ClientLogin", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[Adrover.Application.DTOs.ApiResponse`1[Adrover.Application.DTOs.Auth.AuthResponse]]] ClientLogin(Adrover.Application.DTOs.Auth.LoginRequest) on controller Adrover.Api.Controllers.AuthController (Adrover.Api).
+2026-11-30 15:53:09.535 +05:30 [INF] Executed DbCommand (241ms) [Parameters=[@email='?' (Size = 255)], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Id], [s].[CreatedAt], [s].[Email], [s].[FullName], [s].[IsActive], [s].[IsEmailVerified], [s].[IsPhoneVerified], [s].[LastLoginAt], [s].[PasswordHash], [s].[Phone], [s].[ProfileImageUrl], [s].[Role], [s].[UpdatedAt], [s].[Id0], [s].[Balance], [s].[CreatedAt0], [s].[Currency], [s].[LastUpdated], [s].[UserId], [r].[Id], [r].[CreatedAt], [r].[ExpiresAt], [r].[RevokedAt], [r].[Token], [r].[UserId]
+FROM (
+    SELECT TOP(1) [u].[Id], [u].[CreatedAt], [u].[Email], [u].[FullName], [u].[IsActive], [u].[IsEmailVerified], [u].[IsPhoneVerified], [u].[LastLoginAt], [u].[PasswordHash], [u].[Phone], [u].[ProfileImageUrl], [u].[Role], [u].[UpdatedAt], [w].[Id] AS [Id0], [w].[Balance], [w].[CreatedAt] AS [CreatedAt0], [w].[Currency], [w].[LastUpdated], [w].[UserId]
+    FROM [Users] AS [u]
+    LEFT JOIN [Wallets] AS [w] ON [u].[Id] = [w].[UserId]
+    WHERE [u].[Email] = @email
+) AS [s]
+LEFT JOIN [RefreshTokens] AS [r] ON [s].[Id] = [r].[UserId]
+ORDER BY [s].[Id], [s].[Id0]
+2026-11-30 15:53:11.223 +05:30 [INF] Executed DbCommand (239ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (DbType = DateTime2), @p2='?' (DbType = DateTime2), @p3='?' (DbType = DateTime2), @p4='?' (Size = 500), @p5='?' (DbType = Guid), @p7='?' (DbType = Guid), @p6='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [RefreshTokens] ([Id], [CreatedAt], [ExpiresAt], [RevokedAt], [Token], [UserId])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5);
+UPDATE [Users] SET [LastLoginAt] = @p6
+OUTPUT 1
+WHERE [Id] = @p7;
+2026-11-30 15:53:11.627 +05:30 [INF] User logged in: ddd@gmail.com
+2026-11-30 15:53:11.631 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Auth.AuthResponse, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 15:53:11.651 +05:30 [INF] Executed action Adrover.Api.Controllers.AuthController.ClientLogin (Adrover.Api) in 2446.6707ms
+2026-11-30 15:53:11.659 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AuthController.ClientLogin (Adrover.Api)'
+2026-11-30 15:53:11.667 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7100/api/v1/auth/client-login - 200 null application/json; charset=utf-8 2536.5669ms
+2026-11-30 15:53:11.729 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - null null
+2026-11-30 15:53:11.741 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:11.746 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 204 null null 17.11ms
+2026-11-30 15:53:11.760 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - null null
+2026-11-30 15:53:11.778 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:11.783 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:12.044 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api)'
+2026-11-30 15:53:12.082 +05:30 [INF] Route matched with {action = "Get", controller = "RegistrationDrafts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(System.Guid) on controller Adrover.Api.Controllers.RegistrationDraftsController (Adrover.Api).
+2026-11-30 15:53:12.459 +05:30 [INF] Executed DbCommand (240ms) [Parameters=[@id='?' (DbType = Guid), @ClientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[Id] = @id AND [a].[ClientId] = @ClientId AND [a].[RegistrationProgress] IS NOT NULL
+2026-11-30 15:53:12.833 +05:30 [INF] Executed DbCommand (239ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Payments] AS [p]
+        WHERE [p].[AdvertisementId] = @id) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-11-30 15:53:12.873 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Advertisement.RegistrationDraftDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 15:53:12.926 +05:30 [INF] Executed action Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api) in 828.7921ms
+2026-11-30 15:53:12.935 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api)'
+2026-11-30 15:53:12.940 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 200 null application/json; charset=utf-8 1180.588ms
+2026-11-30 15:53:12.951 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8/upload-video - null null
+2026-11-30 15:53:12.964 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:12.968 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8/upload-video - 204 null null 17.8194ms
+2026-11-30 15:53:12.977 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7100/api/Advertisements/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8/upload-video - multipart/form-data; boundary=----WebKitFormBoundaryaRgibRLxbdF4BK9O 153507
+2026-11-30 15:53:13.004 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:13.012 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:13.022 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdvertisementsController.UploadVideo (Adrover.Api)'
+2026-11-30 15:53:13.053 +05:30 [INF] Route matched with {action = "UploadVideo", controller = "Advertisements"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] UploadVideo(System.Guid, Microsoft.AspNetCore.Http.IFormFile) on controller Adrover.Api.Controllers.AdvertisementsController (Adrover.Api).
+2026-11-30 15:53:14.081 +05:30 [INF] Executed DbCommand (292ms) [Parameters=[p0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT * FROM [Advertisements] WITH (UPDLOCK) WHERE [Id] = @p0
+2026-11-30 15:53:14.406 +05:30 [INF] Executed DbCommand (246ms) [Parameters=[@ad_Id='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Payments] AS [p]
+        WHERE [p].[AdvertisementId] = @ad_Id) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-11-30 15:53:17.503 +05:30 [INF] Executed DbCommand (241ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [p].[Id], [p].[AdvertisementId], [p].[Amount], [p].[CardIssuer], [p].[CardLastFour], [p].[CreatedAt], [p].[Currency], [p].[Description], [p].[FailedAt], [p].[Metadata], [p].[OrderId], [p].[PaymentId], [p].[PaymentMethod], [p].[ProcessedAt], [p].[Signature], [p].[Status], [p].[UserId]
+FROM [Payments] AS [p]
+WHERE 0 = 1
+2026-11-30 15:53:18.075 +05:30 [INF] Executed DbCommand (248ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?' (DbType = DateTime2), @p1='?' (Size = 500)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Advertisements] SET [UpdatedAt] = @p0, [VideoUrl] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2026-11-30 15:53:18.328 +05:30 [INF] Video uploaded for advertisement: "9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8"
+2026-11-30 15:53:18.341 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.FileUploadResponse, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 15:53:18.392 +05:30 [INF] Executed action Adrover.Api.Controllers.AdvertisementsController.UploadVideo (Adrover.Api) in 5331.0459ms
+2026-11-30 15:53:18.400 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdvertisementsController.UploadVideo (Adrover.Api)'
+2026-11-30 15:53:18.411 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7100/api/Advertisements/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8/upload-video - 200 null application/json; charset=utf-8 5434.7565ms
+2026-11-30 15:53:18.419 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8/upload-image - null null
+2026-11-30 15:53:18.441 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:18.446 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8/upload-image - 204 null null 26.6192ms
+2026-11-30 15:53:18.453 +05:30 [INF] Request starting HTTP/2 POST https://localhost:7100/api/Advertisements/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8/upload-image - multipart/form-data; boundary=----WebKitFormBoundaryDKfSvT1Ha2B3e7Vq 44981
+2026-11-30 15:53:18.475 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:18.484 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:18.499 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdvertisementsController.UploadImage (Adrover.Api)'
+2026-11-30 15:53:18.531 +05:30 [INF] Route matched with {action = "UploadImage", controller = "Advertisements"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] UploadImage(System.Guid, Microsoft.AspNetCore.Http.IFormFile) on controller Adrover.Api.Controllers.AdvertisementsController (Adrover.Api).
+2026-11-30 15:53:19.045 +05:30 [INF] Executed DbCommand (240ms) [Parameters=[p0='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT * FROM [Advertisements] WITH (UPDLOCK) WHERE [Id] = @p0
+2026-11-30 15:53:19.301 +05:30 [INF] Executed DbCommand (240ms) [Parameters=[@ad_Id='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Payments] AS [p]
+        WHERE [p].[AdvertisementId] = @ad_Id) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-11-30 15:53:20.575 +05:30 [INF] Executed DbCommand (344ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?' (Size = 500), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Advertisements] SET [ImageUrl] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2026-11-30 15:53:20.825 +05:30 [INF] Image uploaded for advertisement: "9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8"
+2026-11-30 15:53:20.835 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.FileUploadResponse, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 15:53:20.840 +05:30 [INF] Executed action Adrover.Api.Controllers.AdvertisementsController.UploadImage (Adrover.Api) in 2299.6586ms
+2026-11-30 15:53:20.845 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdvertisementsController.UploadImage (Adrover.Api)'
+2026-11-30 15:53:20.850 +05:30 [INF] Request finished HTTP/2 POST https://localhost:7100/api/Advertisements/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8/upload-image - 200 null application/json; charset=utf-8 2396.5096ms
+2026-11-30 15:53:21.406 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - null null
+2026-11-30 15:53:21.416 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:21.420 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 204 null null 13.9104ms
+2026-11-30 15:53:21.426 +05:30 [INF] Request starting HTTP/2 PUT https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - application/json 221
+2026-11-30 15:53:21.442 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:21.449 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:53:21.454 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Save (Adrover.Api)'
+2026-11-30 15:53:21.483 +05:30 [INF] Route matched with {action = "Save", controller = "RegistrationDrafts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Save(System.Guid, Adrover.Application.DTOs.Advertisement.RegistrationDraftRequest) on controller Adrover.Api.Controllers.RegistrationDraftsController (Adrover.Api).
+2026-11-30 15:53:22.077 +05:30 [INF] Executed DbCommand (239ms) [Parameters=[p0='?' (DbType = Guid), p1='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM (
+    SELECT * FROM [Advertisements] WITH (UPDLOCK) WHERE [Id] = @p0 AND [ClientId] = @p1
+) AS [a]
+2026-11-30 15:53:22.328 +05:30 [INF] Executed DbCommand (239ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Payments] AS [p]
+        WHERE [p].[AdvertisementId] = @id) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-11-30 15:53:22.824 +05:30 [INF] Executed DbCommand (242ms) [Parameters=[@p1='?' (DbType = Guid), @p0='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Advertisements] SET [UpdatedAt] = @p0
+OUTPUT 1
+WHERE [Id] = @p1;
+2026-11-30 15:53:23.082 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Advertisement.RegistrationDraftDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 15:53:23.089 +05:30 [INF] Executed action Adrover.Api.Controllers.RegistrationDraftsController.Save (Adrover.Api) in 1597.0606ms
+2026-11-30 15:53:23.094 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Save (Adrover.Api)'
+2026-11-30 15:53:23.099 +05:30 [INF] Request finished HTTP/2 PUT https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 200 null application/json; charset=utf-8 1672.3063ms
+2026-11-30 15:54:36.532 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - null null
+2026-11-30 15:54:36.557 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:54:36.563 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 204 null null 30.77ms
+2026-11-30 15:54:36.570 +05:30 [INF] Request starting HTTP/2 PUT https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - application/json 223
+2026-11-30 15:54:36.589 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:54:36.594 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:54:36.600 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Save (Adrover.Api)'
+2026-11-30 15:54:36.607 +05:30 [INF] Route matched with {action = "Save", controller = "RegistrationDrafts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Save(System.Guid, Adrover.Application.DTOs.Advertisement.RegistrationDraftRequest) on controller Adrover.Api.Controllers.RegistrationDraftsController (Adrover.Api).
+2026-11-30 15:54:37.100 +05:30 [INF] Executed DbCommand (240ms) [Parameters=[p0='?' (DbType = Guid), p1='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM (
+    SELECT * FROM [Advertisements] WITH (UPDLOCK) WHERE [Id] = @p0 AND [ClientId] = @p1
+) AS [a]
+2026-11-30 15:54:37.463 +05:30 [INF] Executed DbCommand (340ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Payments] AS [p]
+        WHERE [p].[AdvertisementId] = @id) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-11-30 15:54:37.957 +05:30 [INF] Executed DbCommand (242ms) [Parameters=[@p2='?' (DbType = Guid), @p0='?' (Size = 4000), @p1='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+UPDATE [Advertisements] SET [RegistrationProgress] = @p0, [UpdatedAt] = @p1
+OUTPUT 1
+WHERE [Id] = @p2;
+2026-11-30 15:54:38.229 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Advertisement.RegistrationDraftDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 15:54:38.236 +05:30 [INF] Executed action Adrover.Api.Controllers.RegistrationDraftsController.Save (Adrover.Api) in 1619.5148ms
+2026-11-30 15:54:38.241 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Save (Adrover.Api)'
+2026-11-30 15:54:38.245 +05:30 [INF] Request finished HTTP/2 PUT https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 200 null application/json; charset=utf-8 1675.106ms
+2026-11-30 15:59:17.491 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 15:59:17.494 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 15:59:17.551 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 15:59:17.551 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 15:59:17.569 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:17.584 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:17.700 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:17.736 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:17.741 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:17.746 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:17.771 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:17.774 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:17.786 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:17.788 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:17.786 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:17.793 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:17.809 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:17.814 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:17.822 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:17.837 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:17.848 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 15:59:17.849 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 15:59:17.852 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-11-30 15:59:17.857 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-11-30 15:59:17.890 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:17.890 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:17.890 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:17.890 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:17.911 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 401 0 null 417.912ms
+2026-11-30 15:59:17.917 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 401 0 null 365.8096ms
+2026-11-30 15:59:17.924 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 401 0 null 372.5465ms
+2026-11-30 15:59:17.928 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 401 0 null 437.3074ms
+2026-11-30 15:59:25.354 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 15:59:25.354 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 15:59:25.368 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:25.378 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:25.383 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:25.386 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:25.391 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:25.467 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:25.477 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:25.486 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:25.490 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-11-30 15:59:25.494 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 15:59:25.498 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:25.502 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:25.508 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 401 0 null 153.2925ms
+2026-11-30 15:59:25.513 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 401 0 null 158.6071ms
+2026-11-30 15:59:55.372 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 15:59:55.384 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:55.388 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:55.398 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:55.411 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:55.417 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 15:59:55.423 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:55.431 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 401 0 null 59.0631ms
+2026-11-30 15:59:57.840 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 15:59:57.840 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 15:59:57.855 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:57.933 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:57.941 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:57.948 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:57.952 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:57.971 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:57.992 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:58.010 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:58.033 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-11-30 15:59:58.023 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 15:59:58.039 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:58.045 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:58.053 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 401 0 null 213.497ms
+2026-11-30 15:59:58.058 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 401 0 null 217.9048ms
+2026-11-30 15:59:59.691 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 15:59:59.691 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 15:59:59.704 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:59.712 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:59.715 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:59.717 +05:30 [INF] CORS policy execution successful.
+2026-11-30 15:59:59.721 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:59.723 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 15:59:59.729 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:59.735 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 15:59:59.739 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-11-30 15:59:59.744 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 15:59:59.747 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:59.751 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 15:59:59.757 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 401 0 null 66.3341ms
+2026-11-30 15:59:59.762 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 401 0 null 71.8723ms
+2026-11-30 16:00:06.765 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:00:06.765 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 16:00:06.777 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:06.787 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:06.790 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:06.795 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:06.799 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 16:00:06.803 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 16:00:06.817 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 16:00:06.827 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 16:00:06.831 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 16:00:06.836 +05:30 [INF] Authorization failed. These requirements were not met:
+DenyAnonymousAuthorizationRequirement: Requires an authenticated user.
+2026-11-30 16:00:06.839 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 16:00:06.847 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 16:00:06.851 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 401 0 null 86.2831ms
+2026-11-30 16:00:06.859 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 401 0 null 94.3504ms
+2026-11-30 16:00:20.054 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - null null
+2026-11-30 16:00:20.055 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts - null null
+2026-11-30 16:00:20.066 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 16:00:20.080 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - null null
+2026-11-30 16:00:20.122 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 16:00:20.121 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts - null null
+2026-11-30 16:00:20.068 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.067 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:00:20.142 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.154 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.165 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.171 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 204 null null 116.8558ms
+2026-11-30 16:00:20.283 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 204 null null 203.6365ms
+2026-11-30 16:00:20.290 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 204 null null 165.9713ms
+2026-11-30 16:00:20.300 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts - 204 null null 179.2711ms
+2026-11-30 16:00:20.279 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.082 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.131 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.123 +05:30 [INF] Request starting HTTP/2 OPTIONS https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:00:20.301 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 16:00:20.186 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - null null
+2026-11-30 16:00:20.312 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/drafts - null null
+2026-11-30 16:00:20.423 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/ClientDashboard/summary - 204 null null 356.7474ms
+2026-11-30 16:00:20.430 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/drafts - 204 null null 375.7407ms
+2026-11-30 16:00:20.434 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 204 null null 367.3485ms
+2026-11-30 16:00:20.454 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:00:20.456 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.470 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.488 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.500 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.579 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.588 +05:30 [INF] Request finished HTTP/2 OPTIONS https://localhost:7100/api/ClientDashboard/summary - 204 null null 465.2068ms
+2026-11-30 16:00:20.592 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.599 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.607 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.613 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:20.637 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api)'
+2026-11-30 16:00:20.641 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api)'
+2026-11-30 16:00:20.647 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api)'
+2026-11-30 16:00:20.652 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api)'
+2026-11-30 16:00:20.665 +05:30 [INF] Route matched with {action = "Get", controller = "RegistrationDrafts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(System.Guid) on controller Adrover.Api.Controllers.RegistrationDraftsController (Adrover.Api).
+2026-11-30 16:00:20.693 +05:30 [INF] Route matched with {action = "GetMyAdvertisements", controller = "Advertisements"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMyAdvertisements(Int32, Int32) on controller Adrover.Api.Controllers.AdvertisementsController (Adrover.Api).
+2026-11-30 16:00:20.706 +05:30 [INF] Route matched with {action = "List", controller = "RegistrationDrafts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] List() on controller Adrover.Api.Controllers.RegistrationDraftsController (Adrover.Api).
+2026-11-30 16:00:20.714 +05:30 [INF] Route matched with {action = "Summary", controller = "ClientDashboard"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Summary(System.Threading.CancellationToken) on controller Adrover.Api.Controllers.ClientDashboardController (Adrover.Api).
+2026-11-30 16:00:22.319 +05:30 [INF] Executed DbCommand (229ms) [Parameters=[@id='?' (DbType = Guid), @ClientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[Id] = @id AND [a].[ClientId] = @ClientId AND [a].[RegistrationProgress] IS NOT NULL
+2026-11-30 16:00:22.567 +05:30 [INF] Executed DbCommand (229ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Payments] AS [p]
+        WHERE [p].[AdvertisementId] = @id) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-11-30 16:00:22.629 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Advertisement.RegistrationDraftDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 16:00:22.638 +05:30 [INF] Executed action Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api) in 1944.7525ms
+2026-11-30 16:00:22.641 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - null null
+2026-11-30 16:00:22.643 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api)'
+2026-11-30 16:00:22.653 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:22.657 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 200 null application/json; charset=utf-8 2471.5106ms
+2026-11-30 16:00:22.661 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:22.680 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api)'
+2026-11-30 16:00:22.686 +05:30 [INF] Route matched with {action = "Get", controller = "RegistrationDrafts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Get(System.Guid) on controller Adrover.Api.Controllers.RegistrationDraftsController (Adrover.Api).
+2026-11-30 16:00:22.925 +05:30 [INF] Executed DbCommand (228ms) [Parameters=[@id='?' (DbType = Guid), @ClientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[Id] = @id AND [a].[ClientId] = @ClientId AND [a].[RegistrationProgress] IS NOT NULL
+2026-11-30 16:00:23.317 +05:30 [INF] Executed DbCommand (379ms) [Parameters=[@id='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT CASE
+    WHEN EXISTS (
+        SELECT 1
+        FROM [Payments] AS [p]
+        WHERE [p].[AdvertisementId] = @id) THEN CAST(1 AS bit)
+    ELSE CAST(0 AS bit)
+END
+2026-11-30 16:00:23.334 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Advertisement.RegistrationDraftDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 16:00:23.339 +05:30 [INF] Executed action Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api) in 646.1817ms
+2026-11-30 16:00:23.345 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.Get (Adrover.Api)'
+2026-11-30 16:00:23.350 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/drafts/9f3bb8a5-3caa-4e8c-8088-f9057e4be8b8 - 200 null application/json; charset=utf-8 708.726ms
+2026-11-30 16:00:23.730 +05:30 [INF] Executed DbCommand (406ms) [Parameters=[@ClientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @ClientId AND [a].[RegistrationProgress] IS NOT NULL
+ORDER BY [a].[SubmittedAt] DESC
+2026-11-30 16:00:24.445 +05:30 [INF] Executed DbCommand (501ms) [Parameters=[@ids1='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT DISTINCT [p].[AdvertisementId]
+FROM [Payments] AS [p]
+WHERE [p].[AdvertisementId] IS NOT NULL AND [p].[AdvertisementId] = @ids1
+2026-11-30 16:00:24.471 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Adrover.Application.DTOs.Advertisement.RegistrationDraftDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-30 16:00:24.503 +05:30 [INF] Executed action Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api) in 3787.0521ms
+2026-11-30 16:00:24.506 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/drafts - null null
+2026-11-30 16:00:24.512 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api)'
+2026-11-30 16:00:24.529 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:24.533 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/drafts - 200 null application/json; charset=utf-8 4221.1415ms
+2026-11-30 16:00:24.535 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:24.551 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api)'
+2026-11-30 16:00:24.554 +05:30 [INF] Route matched with {action = "List", controller = "RegistrationDrafts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] List() on controller Adrover.Api.Controllers.RegistrationDraftsController (Adrover.Api).
+2026-11-30 16:00:25.032 +05:30 [INF] Executed DbCommand (467ms) [Parameters=[@ClientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @ClientId AND [a].[RegistrationProgress] IS NOT NULL
+ORDER BY [a].[SubmittedAt] DESC
+2026-11-30 16:00:25.287 +05:30 [INF] Executed DbCommand (249ms) [Parameters=[@clientId='?' (DbType = Guid), @firstDay='?' (DbType = DateTime2), @AddDays='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Key] AS [Date], COUNT_BIG(*) AS [Plays]
+FROM (
+    SELECT CONVERT(date, [a].[PlayedAt]) AS [Key]
+    FROM [AdPlays] AS [a]
+    INNER JOIN [Advertisements] AS [a0] ON [a].[AdvertisementId] = [a0].[Id]
+    WHERE [a0].[ClientId] = @clientId AND [a].[PlayedAt] >= @firstDay AND [a].[PlayedAt] < @AddDays
+) AS [s]
+GROUP BY [s].[Key]
+2026-11-30 16:00:25.288 +05:30 [INF] Executed DbCommand (250ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:25.303 +05:30 [INF] Executed DbCommand (232ms) [Parameters=[@ids1='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT DISTINCT [p].[AdvertisementId]
+FROM [Payments] AS [p]
+WHERE [p].[AdvertisementId] IS NOT NULL AND [p].[AdvertisementId] = @ids1
+2026-11-30 16:00:25.322 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Adrover.Application.DTOs.Advertisement.RegistrationDraftDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-30 16:00:25.329 +05:30 [INF] Executed action Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api) in 767.1565ms
+2026-11-30 16:00:25.334 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/drafts - null null
+2026-11-30 16:00:25.338 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api)'
+2026-11-30 16:00:25.345 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Advertisement.AdvertisementListResponse, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 16:00:25.351 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:25.356 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/drafts - 200 null application/json; charset=utf-8 849.9502ms
+2026-11-30 16:00:25.367 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:25.395 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api)'
+2026-11-30 16:00:25.401 +05:30 [INF] Route matched with {action = "List", controller = "RegistrationDrafts"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] List() on controller Adrover.Api.Controllers.RegistrationDraftsController (Adrover.Api).
+2026-11-30 16:00:25.423 +05:30 [INF] Executed action Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api) in 4715.8395ms
+2026-11-30 16:00:25.427 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 16:00:25.430 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api)'
+2026-11-30 16:00:25.440 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:25.444 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 200 null application/json; charset=utf-8 5144.0136ms
+2026-11-30 16:00:25.447 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:25.464 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api)'
+2026-11-30 16:00:25.469 +05:30 [INF] Route matched with {action = "GetMyAdvertisements", controller = "Advertisements"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMyAdvertisements(Int32, Int32) on controller Adrover.Api.Controllers.AdvertisementsController (Adrover.Api).
+2026-11-30 16:00:25.596 +05:30 [INF] Executed DbCommand (234ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:25.640 +05:30 [INF] Executed DbCommand (227ms) [Parameters=[@ClientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @ClientId AND [a].[RegistrationProgress] IS NOT NULL
+ORDER BY [a].[SubmittedAt] DESC
+2026-11-30 16:00:25.879 +05:30 [INF] Executed DbCommand (225ms) [Parameters=[@ids1='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT DISTINCT [p].[AdvertisementId]
+FROM [Payments] AS [p]
+WHERE [p].[AdvertisementId] IS NOT NULL AND [p].[AdvertisementId] = @ids1
+2026-11-30 16:00:25.879 +05:30 [INF] Executed DbCommand (230ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId AND [a].[Status] IN (3, 8)
+2026-11-30 16:00:25.890 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[System.Collections.Generic.List`1[[Adrover.Application.DTOs.Advertisement.RegistrationDraftDto, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-30 16:00:25.903 +05:30 [INF] Executed action Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api) in 493.5729ms
+2026-11-30 16:00:25.910 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.RegistrationDraftsController.List (Adrover.Api)'
+2026-11-30 16:00:25.917 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/drafts - 200 null application/json; charset=utf-8 582.4138ms
+2026-11-30 16:00:25.972 +05:30 [INF] Executed DbCommand (492ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:25.983 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Advertisement.AdvertisementListResponse, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 16:00:25.990 +05:30 [INF] Executed action Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api) in 513.6139ms
+2026-11-30 16:00:25.995 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - null null
+2026-11-30 16:00:25.998 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api)'
+2026-11-30 16:00:26.011 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:26.016 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 200 null application/json; charset=utf-8 589.791ms
+2026-11-30 16:00:26.021 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:26.040 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api)'
+2026-11-30 16:00:26.045 +05:30 [INF] Route matched with {action = "GetMyAdvertisements", controller = "Advertisements"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] GetMyAdvertisements(Int32, Int32) on controller Adrover.Api.Controllers.AdvertisementsController (Adrover.Api).
+2026-11-30 16:00:26.142 +05:30 [INF] Executed DbCommand (232ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId AND [a].[Status] = 1
+2026-11-30 16:00:26.286 +05:30 [INF] Executed DbCommand (229ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ActualPlays], [a].[ApprovalAmount], [a].[ApprovedAt], [a].[ApprovedBy], [a].[AssignedCabs], [a].[Brand], [a].[ClientId], [a].[ContentAssetVersion], [a].[ContentError], [a].[ContentId], [a].[ContentState], [a].[ContentSubmittedAtUtc], [a].[Description], [a].[EndDate], [a].[FirstPlaybackDate], [a].[FirstPlayedAt], [a].[ImageUrl], [a].[LastReportedDay], [a].[Name], [a].[PaidAmount], [a].[PaymentId], [a].[ReadyForScheduling], [a].[ReadyForSchedulingAtUtc], [a].[RegistrationProgress], [a].[RejectedAt], [a].[RejectionReason], [a].[StartDate], [a].[Status], [a].[SubmittedAt], [a].[TargetArea], [a].[TargetPlays], [a].[UpdatedAt], [a].[VideoDurationSeconds], [a].[VideoUrl]
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:26.300 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[Adrover.Application.DTOs.Advertisement.AdvertisementListResponse, Adrover.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2026-11-30 16:00:26.311 +05:30 [INF] Executed action Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api) in 258.5836ms
+2026-11-30 16:00:26.320 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.AdvertisementsController.GetMyAdvertisements (Adrover.Api)'
+2026-11-30 16:00:26.327 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/Advertisements/my-ads?pageNumber=1&pageSize=100 - 200 null application/json; charset=utf-8 332.2661ms
+2026-11-30 16:00:26.423 +05:30 [INF] Executed DbCommand (230ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COALESCE(SUM([a].[ActualPlays]), CAST(0 AS bigint))
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:26.701 +05:30 [INF] Executed DbCommand (232ms) [Parameters=[@clientId='?' (DbType = Guid), @firstDay='?' (DbType = DateTime2), @AddDays='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM (
+    SELECT DISTINCT [a].[VehicleNumber]
+    FROM [AdPlays] AS [a]
+    INNER JOIN [Advertisements] AS [a0] ON [a].[AdvertisementId] = [a0].[Id]
+    WHERE [a0].[ClientId] = @clientId AND [a].[PlayedAt] >= @firstDay AND [a].[PlayedAt] < @AddDays AND [a].[VehicleNumber] <> N''
+) AS [s]
+2026-11-30 16:00:26.733 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[System.Object, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-30 16:00:26.780 +05:30 [INF] Executed action Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api) in 6053.792ms
+2026-11-30 16:00:26.783 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:00:26.790 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api)'
+2026-11-30 16:00:26.803 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:26.809 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 200 null application/json; charset=utf-8 6355.6501ms
+2026-11-30 16:00:26.815 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:26.834 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api)'
+2026-11-30 16:00:26.839 +05:30 [INF] Route matched with {action = "Summary", controller = "ClientDashboard"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Summary(System.Threading.CancellationToken) on controller Adrover.Api.Controllers.ClientDashboardController (Adrover.Api).
+2026-11-30 16:00:27.124 +05:30 [INF] Executed DbCommand (268ms) [Parameters=[@clientId='?' (DbType = Guid), @firstDay='?' (DbType = DateTime2), @AddDays='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Key] AS [Date], COUNT_BIG(*) AS [Plays]
+FROM (
+    SELECT CONVERT(date, [a].[PlayedAt]) AS [Key]
+    FROM [AdPlays] AS [a]
+    INNER JOIN [Advertisements] AS [a0] ON [a].[AdvertisementId] = [a0].[Id]
+    WHERE [a0].[ClientId] = @clientId AND [a].[PlayedAt] >= @firstDay AND [a].[PlayedAt] < @AddDays
+) AS [s]
+GROUP BY [s].[Key]
+2026-11-30 16:00:27.676 +05:30 [INF] Executed DbCommand (540ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:28.230 +05:30 [INF] Executed DbCommand (539ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId AND [a].[Status] IN (3, 8)
+2026-11-30 16:00:28.475 +05:30 [INF] Executed DbCommand (231ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId AND [a].[Status] = 1
+2026-11-30 16:00:28.735 +05:30 [INF] Executed DbCommand (231ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COALESCE(SUM([a].[ActualPlays]), CAST(0 AS bigint))
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:28.979 +05:30 [INF] Executed DbCommand (231ms) [Parameters=[@clientId='?' (DbType = Guid), @firstDay='?' (DbType = DateTime2), @AddDays='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM (
+    SELECT DISTINCT [a].[VehicleNumber]
+    FROM [AdPlays] AS [a]
+    INNER JOIN [Advertisements] AS [a0] ON [a].[AdvertisementId] = [a0].[Id]
+    WHERE [a0].[ClientId] = @clientId AND [a].[PlayedAt] >= @firstDay AND [a].[PlayedAt] < @AddDays AND [a].[VehicleNumber] <> N''
+) AS [s]
+2026-11-30 16:00:28.990 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[System.Object, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-30 16:00:28.997 +05:30 [INF] Executed action Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api) in 2148.9826ms
+2026-11-30 16:00:29.001 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:00:29.005 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api)'
+2026-11-30 16:00:29.018 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:29.023 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 200 null application/json; charset=utf-8 2240.328ms
+2026-11-30 16:00:29.027 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:29.047 +05:30 [INF] Executing endpoint 'Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api)'
+2026-11-30 16:00:29.053 +05:30 [INF] Route matched with {action = "Summary", controller = "ClientDashboard"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Summary(System.Threading.CancellationToken) on controller Adrover.Api.Controllers.ClientDashboardController (Adrover.Api).
+2026-11-30 16:00:29.297 +05:30 [INF] Executed DbCommand (231ms) [Parameters=[@clientId='?' (DbType = Guid), @firstDay='?' (DbType = DateTime2), @AddDays='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT [s].[Key] AS [Date], COUNT_BIG(*) AS [Plays]
+FROM (
+    SELECT CONVERT(date, [a].[PlayedAt]) AS [Key]
+    FROM [AdPlays] AS [a]
+    INNER JOIN [Advertisements] AS [a0] ON [a].[AdvertisementId] = [a0].[Id]
+    WHERE [a0].[ClientId] = @clientId AND [a].[PlayedAt] >= @firstDay AND [a].[PlayedAt] < @AddDays
+) AS [s]
+GROUP BY [s].[Key]
+2026-11-30 16:00:29.549 +05:30 [INF] Executed DbCommand (240ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:29.814 +05:30 [INF] Executed DbCommand (232ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId AND [a].[Status] IN (3, 8)
+2026-11-30 16:00:30.106 +05:30 [INF] Executed DbCommand (230ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId AND [a].[Status] = 1
+2026-11-30 16:00:30.348 +05:30 [INF] Executed DbCommand (232ms) [Parameters=[@clientId='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SELECT COALESCE(SUM([a].[ActualPlays]), CAST(0 AS bigint))
+FROM [Advertisements] AS [a]
+WHERE [a].[ClientId] = @clientId
+2026-11-30 16:00:30.601 +05:30 [INF] Executed DbCommand (240ms) [Parameters=[@clientId='?' (DbType = Guid), @firstDay='?' (DbType = DateTime2), @AddDays='?' (DbType = DateTime2)], CommandType='"Text"', CommandTimeout='30']
+SELECT COUNT(*)
+FROM (
+    SELECT DISTINCT [a].[VehicleNumber]
+    FROM [AdPlays] AS [a]
+    INNER JOIN [Advertisements] AS [a0] ON [a].[AdvertisementId] = [a0].[Id]
+    WHERE [a0].[ClientId] = @clientId AND [a].[PlayedAt] >= @firstDay AND [a].[PlayedAt] < @AddDays AND [a].[VehicleNumber] <> N''
+) AS [s]
+2026-11-30 16:00:30.676 +05:30 [INF] Executing OkObjectResult, writing value of type 'Adrover.Application.DTOs.ApiResponse`1[[System.Object, System.Private.CoreLib, Version=10.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]'.
+2026-11-30 16:00:30.685 +05:30 [INF] Executed action Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api) in 1623.3876ms
+2026-11-30 16:00:30.693 +05:30 [INF] Executed endpoint 'Adrover.Api.Controllers.ClientDashboardController.Summary (Adrover.Api)'
+2026-11-30 16:00:30.700 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 200 null application/json; charset=utf-8 1698.7234ms
+2026-11-30 16:00:42.253 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:00:42.292 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:42.301 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:00:42.349 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 16:00:42.367 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 16:00:42.385 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 16:00:42.391 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 16:00:42.398 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 499 null null 147.0419ms
+2026-11-30 16:01:36.711 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:01:37.332 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:01:37.338 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:01:37.347 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 16:01:37.360 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 16:01:37.377 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 16:01:37.383 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 16:01:37.394 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 499 null null 683.9263ms
+2026-11-30 16:01:51.033 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:01:51.172 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:01:51.177 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:01:51.183 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 16:01:51.192 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 16:01:51.199 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 16:01:51.204 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 16:01:51.210 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 499 null null 177.6896ms
+2026-11-30 16:02:48.221 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:02:48.235 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:02:48.240 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:02:48.247 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 16:02:48.256 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 16:02:48.266 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 16:02:48.273 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 16:02:48.315 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 499 null null 95.1031ms
+2026-11-30 16:03:00.899 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:03:00.989 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:03:01.017 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:03:01.022 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 16:03:01.036 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 16:03:01.044 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 16:03:01.049 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 16:03:01.054 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 499 null null 155.2914ms
+2026-11-30 16:04:34.858 +05:30 [INF] Starting Adrover.Api
+2026-11-30 16:04:35.231 +05:30 [INF] User profile is available. Using 'C:\Users\akila\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-11-30 16:04:36.641 +05:30 [INF] Now listening on: https://localhost:7100
+2026-11-30 16:04:36.648 +05:30 [INF] Now listening on: http://localhost:5026
+2026-11-30 16:04:36.794 +05:30 [INF] Application started. Press Ctrl+C to shut down.
+2026-11-30 16:04:36.798 +05:30 [INF] Hosting environment: Development
+2026-11-30 16:04:36.800 +05:30 [INF] Content root path: C:\Users\akila\source\repos\adrover-backend\src\Adrover.Api
+2026-11-30 16:32:55.561 +05:30 [INF] Request starting HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - null null
+2026-11-30 16:32:56.273 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:32:57.688 +05:30 [INF] CORS policy execution successful.
+2026-11-30 16:32:58.335 +05:30 [INF] Failed to validate the token.
+Microsoft.IdentityModel.Tokens.SecurityTokenMalformedException: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken.ReadToken(ReadOnlyMemory`1 encodedTokenMemory)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebToken..ctor(String jwtEncodedString, TryReadJwtClaim tryReadJwtClaim)
+   at Microsoft.IdentityModel.JsonWebTokens.JsonWebTokenHandler.ReadToken(String token, TokenValidationParameters validationParameters)
+2026-11-30 16:32:58.534 +05:30 [INF] Bearer was not authenticated. Failure message: IDX14100: JWT is not well formed, there are no dots (.).
+The token needs to be in JWS or JWE Compact Serialization Format. (JWS): 'EncodedHeader.EncodedPayload.EncodedSignature'. (JWE): 'EncodedProtectedHeader.EncodedEncryptedKey.EncodedInitializationVector.EncodedCiphertext.EncodedAuthenticationTag'.
+2026-11-30 16:32:58.624 +05:30 [INF] Authorization failed. These requirements were not met:
+RolesAuthorizationRequirement:User.IsInRole must be true for one of the following roles: (Client)
+2026-11-30 16:32:58.687 +05:30 [INF] AuthenticationScheme: Bearer was challenged.
+2026-11-30 16:32:58.714 +05:30 [INF] Request finished HTTP/2 GET https://localhost:7100/api/ClientDashboard/summary - 499 null null 3517.948ms

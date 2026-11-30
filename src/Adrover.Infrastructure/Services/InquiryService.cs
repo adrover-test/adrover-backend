@@ -173,13 +173,7 @@ public sealed class InquiryService(
     {
         var admin = configuration["Smtp:AdminEmail"];
 
-        if (string.IsNullOrWhiteSpace(smtpHost)
-            || !int.TryParse(smtpPortValue, out var smtpPort)
-            || smtpPort <= 0
-            || string.IsNullOrWhiteSpace(smtpUsername)
-            || string.IsNullOrWhiteSpace(smtpPassword)
-            || !MailAddress.TryCreate(sender, out _)
-            || !MailAddress.TryCreate(admin, out var recipient))
+        if (!MailAddress.TryCreate(admin, out var recipient))
         {
             return "SMTP credentials or admin/sender email are not configured correctly.";
         }
@@ -224,7 +218,7 @@ public sealed class InquiryService(
 
             using var smtp = new MailKit.Net.Smtp.SmtpClient();
             smtp.Timeout = 15000;
-            var enableSsl = bool.TryParse(enableSslValue, out var parsedEnableSsl)
+            var enableSsl = bool.TryParse(configuration["Smtp:EnableSsl"], out var parsedEnableSsl)
                 ? parsedEnableSsl
                 : smtpPort == 465;
             var socketOptions = smtpPort switch
@@ -247,12 +241,12 @@ public sealed class InquiryService(
             return new("Failed", "SMTP authentication or message submission was rejected.");
         }
         catch (Exception ex)
-            when (ex is MailKit.Net.Smtp.SmtpCommandException
-                or MailKit.Net.Smtp.SmtpProtocolException
+            when (ex is MailKit.Net.Smtp.SmtpProtocolException
                 or System.Net.Sockets.SocketException
                 or IOException)
         {
-            return "SMTP rejected the request or failed to connect.";
+            logger.LogWarning("SMTP message outcome is unknown: {FailureType}.", ex.GetType().Name);
+            return new("Unknown", "SMTP acceptance is unknown. Check delivery before sending another message.");
         }
     }
 

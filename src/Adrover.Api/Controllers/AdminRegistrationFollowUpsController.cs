@@ -57,7 +57,7 @@ public sealed class AdminRegistrationFollowUpsController(
                     var progress = RegistrationDraftWorkflow.ReadProgress(a);
                     decimal? amount = a.ApprovalAmount > 0 ? a.ApprovalAmount :
                         int.TryParse(progress.Days, out var days) && days >= 7 && days <= 3650
-                        && int.TryParse(progress.DailyPlays, out var plays) && plays >= 1000 && plays <= 10000000
+                        && int.TryParse(progress.DailyPlays, out var plays) && plays >= 1000 && plays <= 10000000 && plays % 1000 == 0
                             ? (decimal)days * plays * 0.30m : null;
                     return new
                     {
